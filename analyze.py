@@ -13,7 +13,36 @@ GOLD = {
     DIVINE: 800,
     CHAOS: 160,
     EXALTED: 120,
-    # "Metadata/Items/Currency/NAME-DES-ITEMS": 123,
+    # Specific overrides
+    "Metadata/Items/Currency/CurrencyAddModToMagic3": 180,          # Perfect Orb of Augmentation
+    "Metadata/Items/Currency/CurrencyUpgradeToMagic3": 450,        # Perfect Orb of Transmutation
+    "Metadata/Items/Currency/CurrencyAddModToRare2": 360,          # Greater Exalted Orb
+    "Metadata/Items/Currency/CurrencyUpgradeMagicToRare": 120,     # Regal Orb
+    "Metadata/Items/Currency/CurrencyUpgradeMagicToRare2": 360,    # Greater Regal Orb
+    "Metadata/Items/Currency/CurrencyUpgradeToRare": 200,          # Orb of Alchemy
+    "Metadata/Items/Currency/CurrencyCorrupt": 160,               # Vaal Orb
+    # Map omens (450g each)
+    "Metadata/Items/Currency/OmenChaosMapItemRarity": 450,
+    "Metadata/Items/Currency/OmenChaosMapMonsterEffectiveness": 450,
+    "Metadata/Items/Currency/OmenChaosMapPackSize": 450,
+    # Screenshot items (1000g each)
+    "Metadata/Items/Currency/OmenAnnullRemoveAbyssMod": 1000,
+    "Metadata/Items/Currency/CurrencyAddModToRare3": 1000,
+    "Metadata/Items/Currency/CurrencyFractureRare": 1000,
+    "Metadata/Items/Currency/CurrencyRemoveMod": 1000,
+    # Catalysts (1000g each)
+    "Metadata/Items/Currency/CurrencyJewelleryQualityChaos": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityCold": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityFire": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityLightning": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityLife": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityMana": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityDefences": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityPhysical": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityAttack": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityCaster": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualitySpeed": 1000,
+    "Metadata/Items/Currency/CurrencyJewelleryQualityAttribute": 1000,
 }
 
 # Echte In-Game-Namen für PoE 2 Items (kannst du jederzeit ergänzen)
@@ -154,10 +183,10 @@ def cycle(mk, h1, h2, x):
         to_div = leg(mk, h1, DIVINE)
         units = 1 / to_div[0] if to_div else None
 
-    gold = None
-    gold_known = x in GOLD
+   gold = None
+    gold_known = True
     if units is not None:
-        gold = units * (s1 * GOLD[h2] + s2 * GOLD.get(x, 0) + s3 * GOLD[h1])
+        gold = units * (s1 * GOLD.get(h2, 1000) + s2 * GOLD.get(x, 1000) + s3 * GOLD.get(h1, 1000))
 
     vol = min(vol_of(mk, x, h2), vol_of(mk, x, h1))
     # Wie viel Einsatz (in Divine) passt in die gehandelte Menge des Items?
