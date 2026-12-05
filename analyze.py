@@ -20,7 +20,7 @@ GOLD = {
 MIN_VOL = 5          # Mindestmenge des Items, die in der Stunde gehandelt wurde
 TOP = 30             # so viele Zeilen im Bericht
 SORT_BY = "avg"      # "avg", "best" oder "worst"
-
+MIDDLE_HUBS = [CHAOS]   # Zwischenwährungen; Start und Ende sind immer Divine
 
 def name(cid):
     return HUBS.get(cid, cid.split("/")[-1])
@@ -117,7 +117,7 @@ for a, b in hours[latest]:
             items.add(c)
 
 results = []
-for h1, h2 in permutations(HUBS, 2):
+for h1, h2 in [(DIVINE, m) for m in MIDDLE_HUBS]:
     for x in items:
         now = cycle(hours[latest], h1, h2, x)
         if not now or now["vol"] < MIN_VOL:
