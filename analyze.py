@@ -2,13 +2,24 @@ import csv, glob
 from datetime import datetime, timezone
 from itertools import permutations
 
-HUBS = {
-    "Metadata/Items/Currency/CurrencyRerollRare": "Chaos",
-    "Metadata/Items/Currency/CurrencyModValues": "Divine",
-    "Metadata/Items/Currency/CurrencyAddModToRare": "Exalted",
+CHAOS = "Metadata/Items/Currency/CurrencyRerollRare"
+DIVINE = "Metadata/Items/Currency/CurrencyModValues"
+EXALTED = "Metadata/Items/Currency/CurrencyAddModToRare"
+
+HUBS = {CHAOS: "Chaos", DIVINE: "Divine", EXALTED: "Exalted"}
+
+# Gold-Kosten pro EINER Einheit, die du BEKOMMST (im Spiel abgelesen).
+# Weitere Items kannst du unten ergänzen, siehe Beispiel.
+GOLD = {
+    DIVINE: 800,
+    CHAOS: 160,
+    EXALTED: 120,
+    # "Metadata/Items/Currency/NAME-DES-ITEMS": 123,
 }
-MIN_VOL = 5   # Mindestmenge des Items, die in der Stunde gehandelt wurde
-TOP = 30      # so viele Zeilen im Bericht
+
+MIN_VOL = 5          # Mindestmenge des Items, die in der Stunde gehandelt wurde
+TOP = 30             # so viele Zeilen im Bericht
+SORT_BY = "avg"      # "avg", "best" oder "worst"
 
 
 def name(cid):
@@ -69,16 +80,33 @@ def vol_of(mk, x, other):
     return num(r["volume_traded_a"] if r["currency_a"] == x else r["volume_traded_b"])
 
 
-# 3) Ein Kreislauf: h1 -> h2 -> Item -> h1
+# 3) Ein Kreislauf: h1 -> h2 -> Item -> h1  (Einsatz: Wert von 1 Divine)
 def cycle(mk, h1, h2, x):
     l1, l2, l3 = leg(mk, h1, h2), leg(mk, h2, x), leg(mk, x, h1)
     if not (l1 and l2 and l3):
         return None
     pnl = [(l1[i] * l2[i] * l3[i] - 1) * 100 for i in range(3)]
+    s1 = l1[0]
+    s2 = l1[0] * l2[0]
+    s3 = l1[0] * l2[0] * l3[0]
+
+    # Wie viele Einheiten von h1 entsprechen 1 Divine?
+    if h1 == DIVINE:
+        units = 1.0
+    else:
+        to_div = leg(mk, h1, DIVINE)
+        units = 1 / to_div[0] if to_div else None
+
+    gold = None
+    gold_known = x in GOLD
+    if units is not None:
+        gold = units * (s1 * GOLD[h2] + s2 * GOLD.get(x, 0) + s3 * GOLD[h1])
+
     return {
         "avg": pnl[0], "best": pnl[1], "worst": pnl[2],
-        "s1": l1[0], "s2": l1[0] * l2[0], "s3": l1[0] * l2[0] * l3[0],
+        "s1": s1, "s2": s2, "s3": s3,
         "vol": min(vol_of(mk, x, h2), vol_of(mk, x, h1)),
+        "gold": gold, "gold_known": gold_known,
     }
 
 
@@ -101,7 +129,7 @@ for h1, h2 in permutations(HUBS, 2):
                 series.append(c["avg"])
         results.append((now, series, h1, h2, x))
 
-results.sort(key=lambda t: t[0]["avg"], reverse=True)
+results.sort(key=lambda t: t[0][SORT_BY], reverse=True)
 
 # 4) Bericht schreiben
 stamp = datetime.fromtimestamp(latest, timezone.utc).strftime("%Y-%m-%d %H:%M")
@@ -109,22 +137,44 @@ lines = [
     "# Flip-Bericht",
     "",
     f"Daten der Stunde {stamp} UTC (jeweils letzte abgeschlossene Stunde).",
-    "Schätzung aus Stundenwerten, ohne Gold-Gebühren. Keine Garantie, dass der Flip noch möglich ist.",
+    "Schätzung aus Stundenwerten. Keine Garantie, dass der Flip noch möglich ist.",
+    "Gold/d = Gold-Kosten für einen Kreislauf mit 1 Divine Einsatz. "
+    "Ein Plus-Zeichen heißt: Gold-Kosten des Items sind noch nicht eingetragen, der Wert ist nur ein Mindestwert.",
     "",
-    "| Item | Weg | PnL Ø | Best-Case | Worst-Case | 24h Ø | Gehalten | Vol | Ablauf |",
-    "|---|---|---|---|---|---|---|---|---|",
+    "| Item | Weg | PnL Ø | Best-Case | Worst-Case | 24h Ø | Gehalten | Vol | Gold/d | Gold je Gewinn-d | Ablauf |",
+    "|---|---|---|---|---|---|---|---|---|---|---|",
 ]
 for now, series, h1, h2, x in results[:TOP]:
     n1, n2 = name(h1), name(h2)
     avg24 = sum(series) / len(series)
     held = sum(1 for s in series if s > 0)
     ablauf = f"1 {n1} → {now['s1']:.2f} {n2} → {now['s2']:.2f} Item → {now['s3']:.2f} {n1}"
+
+    if now["gold"] is None:
+        gold_txt, gpp_txt = "?", "?"
+    else:
+        plus = "" if now["gold_known"] else "+"
+        gold_txt = f"{now['gold']:,.0f}{plus}"
+        profit_d = now["avg"] / 100
+        gpp_txt = f"{now['gold'] / profit_d:,.0f}{plus}" if profit_d > 0 else "-"
+
     lines.append(
         f"| {name(x)} | {n1[0]}→{n2[0]} | {now['avg']:.1f}% | {now['best']:.1f}% | "
-        f"{now['worst']:.1f}% | {avg24:.1f}% | {held}/{len(series)} | {now['vol']:.0f} | {ablauf} |"
+        f"{now['worst']:.1f}% | {avg24:.1f}% | {held}/{len(series)} | {now['vol']:.0f} | "
+        f"{gold_txt} | {gpp_txt} | {ablauf} |"
     )
 
 text = "\n".join(lines) + "\n"
 with open("report.md", "w", encoding="utf-8") as f:
     f.write(text)
 print(text)
+
+# 5) Debug: Rohzeilen der obersten 5 Ergebnisse unten an den Bericht anhängen
+with open("report.md", "a", encoding="utf-8") as f:
+    f.write(f"\n## Rohdaten der obersten 5 Zeilen (Stunde {latest})\n\n```\n")
+    for now, series, h1, h2, x in results[:5]:
+        f.write(f"{x}  {name(h1)}->{name(h2)}\n")
+        for p, q in ((h1, h2), (h2, x), (x, h1)):
+            r = market(hours[latest], p, q)
+            f.write("  " + ",".join(r.values()) + "\n")
+    f.write("```\n")
