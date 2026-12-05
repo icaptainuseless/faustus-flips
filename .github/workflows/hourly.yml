@@ -21,5 +21,5 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data report.md
+          git add data report.md index.html
           git diff --cached --quiet || (git commit -m "data update" && git push)
