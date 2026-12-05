@@ -20,6 +20,7 @@ jobs:
       - run: |
           python analyze.py
           ls -la report.md index.html || true
+          git status --ignored
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
