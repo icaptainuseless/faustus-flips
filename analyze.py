@@ -183,7 +183,7 @@ def cycle(mk, h1, h2, x):
         to_div = leg(mk, h1, DIVINE)
         units = 1 / to_div[0] if to_div else None
 
-   gold = None
+    gold = None
     gold_known = True
     if units is not None:
         gold = units * (
