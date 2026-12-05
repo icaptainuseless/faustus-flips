@@ -17,9 +17,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python fetch.py
-      - run: python analyze.py
+      - run: |
+          python analyze.py
+          ls -la report.md index.html || true
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data report.md index.html
+          [ -d data ] && git add data || true
+          [ -f report.md ] && git add report.md || true
+          [ -f index.html ] && git add index.html || true
           git diff --cached --quiet || (git commit -m "data update" && git push)
