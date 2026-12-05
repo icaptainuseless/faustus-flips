@@ -247,13 +247,14 @@ import html as _html
 import re as _re
 
 
-def _pretty(cid):
-    n = name(cid)
+ddef _pretty(cid):
+    if cid in NAMES:
+        return NAMES[cid]
     if cid in HUBS:
-        return n
+        return HUBS[cid]
+    n = name(cid)
     n = _re.sub(r"^(Currency|Omen)", lambda m: m.group(1) + " ", n)
     return _re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", n).replace("  ", " ").strip()
-
 
 def _fmt(v):
     if v >= 100:
