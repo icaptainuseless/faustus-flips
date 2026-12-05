@@ -267,6 +267,7 @@ page = f"""<!DOCTYPE html>
   details {{ margin-top:14px; color:#8aa4c0; max-width:900px; }}
 </style></head><body>
 <h1>Faustus Flips – Divine → Chaos → Item → Divine</h1>
+<div class="rate-banner">{_html.escape(dc_txt)}</div>
 <p class="meta">Daten der Stunde {stamp} UTC (letzte abgeschlossene Stunde). Schätzung aus Stundenwerten, keine Garantie.</p>
 <div class="wrap"><table>
 <tr>{"".join(f"<th>{h}</th>" for h in head)}</tr>
