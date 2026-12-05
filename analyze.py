@@ -247,7 +247,7 @@ import html as _html
 import re as _re
 
 
-ddef _pretty(cid):
+def _pretty(cid):
     if cid in NAMES:
         return NAMES[cid]
     if cid in HUBS:
