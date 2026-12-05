@@ -1,6 +1,5 @@
 import csv, glob
 from datetime import datetime, timezone
-from itertools import permutations
 
 CHAOS = "Metadata/Items/Currency/CurrencyRerollRare"
 DIVINE = "Metadata/Items/Currency/CurrencyModValues"
@@ -17,10 +16,11 @@ GOLD = {
     # "Metadata/Items/Currency/NAME-DES-ITEMS": 123,
 }
 
-MIN_VOL = 5          # Mindestmenge des Items, die in der Stunde gehandelt wurde
+MIN_VOL = 20         # Mindestmenge des Items, die in der Stunde gehandelt wurde
 TOP = 30             # so viele Zeilen im Bericht
-SORT_BY = "avg"      # "avg", "best" oder "worst"
+SORT_BY = "maxprofit"   # "maxprofit", "avg", "best" oder "worst"
 MIDDLE_HUBS = [CHAOS]   # Zwischenwährungen; Start und Ende sind immer Divine
+
 
 def name(cid):
     return HUBS.get(cid, cid.split("/")[-1])
@@ -102,10 +102,14 @@ def cycle(mk, h1, h2, x):
     if units is not None:
         gold = units * (s1 * GOLD[h2] + s2 * GOLD.get(x, 0) + s3 * GOLD[h1])
 
+    vol = min(vol_of(mk, x, h2), vol_of(mk, x, h1))
+    # Wie viel Einsatz (in Divine) passt in die gehandelte Menge des Items?
+    fits_d = vol / (s2 * units) if (units and s2 > 0) else 0.0
     return {
         "avg": pnl[0], "best": pnl[1], "worst": pnl[2],
         "s1": s1, "s2": s2, "s3": s3,
-        "vol": min(vol_of(mk, x, h2), vol_of(mk, x, h1)),
+        "vol": vol, "fits_d": fits_d,
+        "maxprofit": fits_d * pnl[0] / 100,
         "gold": gold, "gold_known": gold_known,
     }
 
@@ -138,11 +142,12 @@ lines = [
     "",
     f"Daten der Stunde {stamp} UTC (jeweils letzte abgeschlossene Stunde).",
     "Schätzung aus Stundenwerten. Keine Garantie, dass der Flip noch möglich ist.",
+    "Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL Ø. "
     "Gold/d = Gold-Kosten für einen Kreislauf mit 1 Divine Einsatz. "
     "Ein Plus-Zeichen heißt: Gold-Kosten des Items sind noch nicht eingetragen, der Wert ist nur ein Mindestwert.",
     "",
-    "| Item | Weg | PnL Ø | Best-Case | Worst-Case | 24h Ø | Gehalten | Vol | Gold/d | Gold je Gewinn-d | Ablauf |",
-    "|---|---|---|---|---|---|---|---|---|---|---|",
+    "| Item | Weg | PnL Ø | Best-Case | Worst-Case | 24h Ø | Gehalten | Vol | Fits d | Max Gewinn d | Gold/d | Gold je Gewinn-d | Ablauf |",
+    "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
 ]
 for now, series, h1, h2, x in results[:TOP]:
     n1, n2 = name(h1), name(h2)
@@ -161,6 +166,7 @@ for now, series, h1, h2, x in results[:TOP]:
     lines.append(
         f"| {name(x)} | {n1[0]}→{n2[0]} | {now['avg']:.1f}% | {now['best']:.1f}% | "
         f"{now['worst']:.1f}% | {avg24:.1f}% | {held}/{len(series)} | {now['vol']:.0f} | "
+        f"{now['fits_d']:.2f} | {now['maxprofit']:.2f} | "
         f"{gold_txt} | {gpp_txt} | {ablauf} |"
     )
 
