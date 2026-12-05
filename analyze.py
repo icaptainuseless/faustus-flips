@@ -205,6 +205,12 @@ def _fmt(v):
         return f"{v:.1f}"
     return f"{v:.2f}"
 
+dc_leg = leg(hours[latest], DIVINE, CHAOS)
+dc_txt = (
+    f"1 Divine = {dc_leg[0]:.2f} Chaos (Spanne: {dc_leg[2]:.2f}–{dc_leg[1]:.2f}c)"
+    if dc_leg
+    else "1 Divine = ? Chaos"
+)
 
 head = [
     "Item", "Weg", "PnL", "Best", "Worst", "24h Ø", "Gehalten", "Fits d",
