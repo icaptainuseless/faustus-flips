@@ -184,8 +184,8 @@ def cycle(mk, h1, h2, x):
         units = 1 / to_div[0] if to_div else None
 
    gold = None
-    gold_known = True
-    if units is not None:
+   gold_known = True
+   if units is not None:
         gold = units * (s1 * GOLD.get(h2, 1000) + s2 * GOLD.get(x, 1000) + s3 * GOLD.get(h1, 1000))
 
     vol = min(vol_of(mk, x, h2), vol_of(mk, x, h1))
