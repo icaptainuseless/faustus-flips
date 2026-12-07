@@ -1,63 +1,63 @@
 # Flip-Bericht
 
-Daten der Stunde 2026-12-07 06:00 UTC (jeweils letzte abgeschlossene Stunde).
+Daten der Stunde 2026-12-07 20:00 UTC (jeweils letzte abgeschlossene Stunde).
 Schätzung aus Stundenwerten. Keine Garantie, dass der Flip noch möglich ist.
 Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL Ø. Gold/d = Gold-Kosten für einen Kreislauf mit 1 Divine Einsatz. Ein Plus-Zeichen heißt: Gold-Kosten des Items sind noch nicht eingetragen, der Wert ist nur ein Mindestwert.
 
 | Item | Weg | PnL Ø | Best-Case | Worst-Case | 24h Ø | Gehalten | Vol | Fits d | Max Gewinn d | Gold/d | Gold je Gewinn-d | Ablauf |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CurrencyAfflictionFragment | D→C | 179.2% | 420.0% | 84.6% | 127.3% | 22/23 | 97 | 99.82 | 178.83 | 5,196 | 2,900 | 1 Divine → 12.44 Chaos → 0.97 Item → 2.79 Divine |
-| OmenOnChaosLowestLevelMod | D→C | 18.7% | 50.5% | -2.4% | 19.6% | 24/24 | 30 | 464.69 | 87.00 | 3,005 | 16,051 | 1 Divine → 12.44 Chaos → 0.06 Item → 1.19 Divine |
-| AbyssPinnacleKey | D→C | 59.4% | 108.0% | 24.1% | 46.0% | 24/24 | 47 | 101.10 | 60.04 | 3,731 | 6,282 | 1 Divine → 12.44 Chaos → 0.46 Item → 1.59 Divine |
-| CurrencyFractureRare | D→C | 37.6% | 58.1% | 15.7% | 29.3% | 24/24 | 24 | 151.33 | 56.97 | 3,251 | 8,634 | 1 Divine → 12.44 Chaos → 0.16 Item → 1.38 Divine |
-| OmenOnAnnulRemoveAbyssMod | D→C | 11.4% | 33.3% | -4.8% | 22.0% | 24/24 | 30 | 289.81 | 33.12 | 2,986 | 26,127 | 1 Divine → 12.44 Chaos → 0.10 Item → 1.11 Divine |
-| OmenOnChaosMapMonsterRarity | D→C | 708.8% | 1720.0% | 60.0% | 454.0% | 24/24 | 130 | 3.21 | 22.79 | 48,900 | 6,899 | 1 Divine → 12.44 Chaos → 40.44 Item → 8.09 Divine |
-| RitualPinnacleKey | D→C | 64.2% | 225.0% | -52.0% | 41.4% | 21/24 | 29 | 35.04 | 22.49 | 4,132 | 6,437 | 1 Divine → 12.44 Chaos → 0.83 Item → 1.64 Divine |
-| CurrencyAddModToMagic3 | D→C | 75.8% | 333.3% | -42.9% | 83.8% | 23/24 | 127 | 17.52 | 13.28 | 4,702 | 6,203 | 1 Divine → 12.44 Chaos → 7.25 Item → 1.76 Divine |
-| Expedition2Logbook | D→C | 142.0% | 225.0% | -78.6% | -10.3% | 7/24 | 88 | 8.68 | 12.32 | 14,070 | 9,906 | 1 Divine → 12.44 Chaos → 10.14 Item → 2.42 Divine |
-| CurrencyRerollRare2 | D→C | 49.6% | 225.0% | -20.0% | 30.2% | 24/24 | 83 | 18.65 | 9.25 | 7,639 | 15,393 | 1 Divine → 12.44 Chaos → 4.45 Item → 1.50 Divine |
-| CurrencyAddModToRare3 | D→C | 8.8% | 109.7% | -60.0% | 30.0% | 22/24 | 32 | 102.15 | 9.04 | 3,175 | 35,880 | 1 Divine → 12.44 Chaos → 0.31 Item → 1.09 Divine |
-| OmenOnChaosMapPackSize | D→C | 15.2% | 116.7% | -25.0% | 21.5% | 18/24 | 197 | 46.87 | 7.13 | 7,116 | 46,774 | 1 Divine → 12.44 Chaos → 4.20 Item → 1.15 Divine |
-| OmenOnAbyssRerollOptions | D→C | 170.3% | 290.0% | -38.5% | 89.3% | 20/24 | 129 | 3.70 | 6.30 | 39,022 | 22,914 | 1 Divine → 12.44 Chaos → 34.87 Item → 2.70 Divine |
-| AbyssalBenchTicketJewellery | D→C | 812.5% | 2500.0% | -40.0% | 268.5% | 12/24 | 44 | 0.72 | 5.88 | 70,122 | 8,631 | 1 Divine → 12.44 Chaos → 60.83 Item → 9.12 Divine |
-| CurrencyAddModToRare2 | D→C | 270.5% | 1850.0% | -92.1% | 155.2% | 22/24 | 220 | 2.17 | 5.87 | 41,454 | 15,322 | 1 Divine → 12.44 Chaos → 101.39 Item → 3.71 Divine |
-| OmenOnPerfectEssencePrefix | D→C | 130.3% | 1200.0% | -70.0% | 19.1% | 9/24 | 33 | 4.18 | 5.45 | 11,730 | 9,001 | 1 Divine → 12.44 Chaos → 7.90 Item → 2.30 Divine |
-| CurrencyUpgradeToMagic | D→C | 2334.5% | 7436.2% | 160.9% | 888.3% | 6/8 | 207 | 0.12 | 2.88 | 1,701,241 | 72,875 | 1 Divine → 12.44 Chaos → 1679.77 Item → 24.34 Divine |
-| CurrencyBreachShard | D→C | 29.9% | 267.9% | 21.6% | 38.2% | 19/23 | 1725 | 9.24 | 2.76 | 189,672 | 634,370 | 1 Divine → 12.44 Chaos → 186.64 Item → 1.30 Divine |
-| OmenOnExaltAddPrefixes | D→C | 2978.6% | 3445.5% | 1700.0% | 264.0% | 7/23 | 30 | 0.08 | 2.39 | 399,903 | 13,426 | 1 Divine → 12.44 Chaos → 373.28 Item → 30.79 Divine |
-| CurrencyUpgradeRandomly | D→C | 309.0% | 1850.0% | -52.0% | 121.4% | 17/24 | 66 | 0.73 | 2.27 | 95,245 | 30,823 | 1 Divine → 12.44 Chaos → 89.98 Item → 4.09 Divine |
-| CurrencyCorrupt | D→C | 19.6% | 65.5% | -36.0% | 19.1% | 23/24 | 796 | 11.01 | 2.16 | 14,515 | 74,102 | 1 Divine → 12.44 Chaos → 72.30 Item → 1.20 Divine |
-| CurrencyVerisiumMetal1 | D→C | 54.2% | 766.7% | -83.3% | 129.3% | 16/23 | 59500 | 3.89 | 2.11 | 15,290,058 | 28,234,951 | 1 Divine → 12.44 Chaos → 15286.83 Item → 1.54 Divine |
-| OmenOnPerfectEssenceSuffix | D→C | 24.4% | 1850.0% | -82.9% | 13.8% | 9/24 | 25 | 8.44 | 2.06 | 5,949 | 24,353 | 1 Divine → 12.44 Chaos → 2.96 Item → 1.24 Divine |
-| CurrencyMagicQuality | D→C | 186.6% | 550.0% | -70.0% | 54.7% | 15/23 | 76 | 0.88 | 1.65 | 90,252 | 48,376 | 1 Divine → 12.44 Chaos → 85.97 Item → 2.87 Divine |
-| OmenOnExaltAddSuffixes | D→C | 260.9% | 884.8% | -22.1% | 180.7% | 15/21 | 22 | 0.55 | 1.45 | 44,576 | 17,086 | 1 Divine → 12.44 Chaos → 39.70 Item → 3.61 Divine |
-| SupportGemUncut5 | D→C | 8.3% | 550.0% | -84.6% | 4.5% | 13/24 | 77 | 14.31 | 1.19 | 8,240 | 99,187 | 1 Divine → 12.44 Chaos → 5.38 Item → 1.08 Divine |
-| AbyssalBenchTicketWeapon | D→C | 1953.1% | 2045.0% | 1880.0% | 192.6% | 14/22 | 20 | 0.05 | 0.95 | 429,027 | 21,967 | 1 Divine → 12.44 Chaos → 410.61 Item → 20.53 Divine |
-| OmenGambleNoGoldCost | D→C | 833.2% | 875.0% | 800.0% | 137.7% | 3/9 | 40 | 0.11 | 0.89 | 382,740 | 45,936 | 1 Divine → 12.44 Chaos → 373.28 Item → 9.33 Divine |
-| CurrencyJewelleryQualityMana | D→C | 17.7% | 33.5% | 12.5% | 14.7% | 17/17 | 160 | 4.25 | 0.75 | 40,612 | 228,846 | 1 Divine → 12.44 Chaos → 37.68 Item → 1.18 Divine |
-| CurrencyUpgradeToRare | D→C | 7.9% | 919.6% | -90.2% | -12.3% | 8/24 | 1542 | 8.52 | 0.68 | 39,056 | 492,071 | 1 Divine → 12.44 Chaos → 181.01 Item → 1.08 Divine |
+| OmenOnAnnulRemoveAbyssMod | D→C | 27.7% | 74.2% | -4.1% | 22.6% | 24/24 | 20 | 234.78 | 65.15 | 2,756 | 9,931 | 1 Divine → 10.30 Chaos → 0.09 Item → 1.28 Divine |
+| CurrencyUpgradeRandomly | D→C | 534.3% | 5400.0% | -70.0% | 230.2% | 22/24 | 246 | 7.38 | 39.41 | 40,073 | 7,500 | 1 Divine → 10.30 Chaos → 33.35 Item → 6.34 Divine |
+| SupportGemUncut5 | D→C | 40.0% | 1000.0% | -85.7% | 10.3% | 13/24 | 302 | 72.89 | 29.15 | 6,912 | 17,284 | 1 Divine → 10.30 Chaos → 4.14 Item → 1.40 Divine |
+| CurrencyJewelleryQualityCold | D→C | 1960.6% | 2100.0% | 1700.0% | 984.7% | 8/10 | 135 | 1.31 | 25.69 | 121,166 | 6,180 | 1 Divine → 10.30 Chaos → 103.03 Item → 20.61 Divine |
+| CurrencyAddEquipmentSocket | D→C | 429.7% | 609.7% | -69.1% | 32.4% | 11/22 | 628 | 5.44 | 23.36 | 121,430 | 28,257 | 1 Divine → 10.30 Chaos → 115.54 Item → 5.30 Divine |
+| CurrencyAddSkillGemSocket5 | D→C | 28.9% | 340.0% | -55.0% | 4.1% | 11/24 | 54 | 71.53 | 20.69 | 3,435 | 11,876 | 1 Divine → 10.30 Chaos → 0.75 Item → 1.29 Divine |
+| CurrencyJewelleryQualityLife | D→C | 11226.2% | 31250.0% | 113.8% | 3668.7% | 7/15 | 20 | 0.17 | 18.83 | 211,481 | 1,884 | 1 Divine → 10.30 Chaos → 119.22 Item → 113.26 Divine |
+| OmenOnAbyssRerollOptions | D→C | 47.4% | 725.0% | -73.5% | 96.9% | 21/24 | 270 | 31.54 | 14.95 | 11,387 | 24,020 | 1 Divine → 10.30 Chaos → 8.56 Item → 1.47 Divine |
+| CurrencyAddModToMagic3 | D→C | 106.9% | 266.7% | -71.9% | 73.6% | 21/24 | 99 | 13.39 | 14.32 | 4,634 | 4,335 | 1 Divine → 10.30 Chaos → 7.39 Item → 2.07 Divine |
+| CurrencyJewelQualityDefences | D→C | 139.4% | 1000.0% | -77.5% | 310.8% | 8/10 | 33 | 9.61 | 13.39 | 6,998 | 5,021 | 1 Divine → 10.30 Chaos → 3.43 Item → 2.39 Divine |
+| TalismanFox | D→C | 24.3% | 388.9% | -18.2% | 23.1% | 7/17 | 39 | 41.03 | 9.97 | 3,594 | 14,783 | 1 Divine → 10.30 Chaos → 0.95 Item → 1.24 Divine |
+| CurrencyCorrupt | D→C | 30.0% | 109.5% | -66.2% | 20.0% | 21/24 | 1993 | 32.71 | 9.82 | 12,438 | 41,443 | 1 Divine → 10.30 Chaos → 60.93 Item → 1.30 Divine |
+| OmenOnChaosMapMonsterRarity | D→C | 143.6% | 1220.0% | -68.4% | 535.5% | 21/23 | 79 | 5.24 | 7.53 | 18,671 | 13,001 | 1 Divine → 10.30 Chaos → 15.07 Item → 2.44 Divine |
+| CurrencyJewelleryQualityDefences | D→C | 581.0% | 6657.1% | -55.0% | 328.8% | 15/17 | 166 | 1.17 | 6.83 | 148,398 | 25,543 | 1 Divine → 10.30 Chaos → 141.30 Item → 6.81 Divine |
+| CurrencyJewelleryQualityCaster | D→C | 30.8% | 233.3% | -25.0% | 237.8% | 17/17 | 43 | 16.11 | 4.97 | 5,364 | 17,399 | 1 Divine → 10.30 Chaos → 2.67 Item → 1.31 Divine |
+| CurrencyAfflictionShard | D→C | 467.2% | 505.5% | 395.4% | 204.1% | 4/5 | 218 | 1.06 | 4.94 | 212,251 | 45,435 | 1 Divine → 10.30 Chaos → 206.06 Item → 5.67 Divine |
+| CurrencyJewelQualityLightning | D→C | 75.2% | 120.0% | -25.0% | 84.3% | 9/12 | 21 | 5.71 | 4.29 | 6,730 | 8,947 | 1 Divine → 10.30 Chaos → 3.68 Item → 1.75 Divine |
+| CurrencyAddModToRare2 | D→C | 59.8% | 450.0% | -82.7% | 109.9% | 17/24 | 160 | 6.99 | 4.18 | 11,170 | 18,675 | 1 Divine → 10.30 Chaos → 22.90 Item → 1.60 Divine |
+| CurrencyWeaponQuality | D→C | 61.6% | 150.0% | 7.1% | 440.7% | 20/24 | 170 | 6.60 | 4.06 | 28,699 | 46,603 | 1 Divine → 10.30 Chaos → 25.76 Item → 1.62 Divine |
+| CurrencyGemQuality | D→C | 86.7% | 862.5% | -74.3% | 85.7% | 19/24 | 200 | 4.66 | 4.04 | 46,072 | 53,168 | 1 Divine → 10.30 Chaos → 42.93 Item → 1.87 Divine |
+| OmenOnChanceAncientOrb | D→C | 133.1% | 4483.3% | -80.7% | 2915.4% | 14/16 | 46 | 3.00 | 4.00 | 18,829 | 14,150 | 1 Divine → 10.30 Chaos → 15.32 Item → 2.33 Divine |
+| CurrencyRerollRare2 | D→C | 17.1% | 83.3% | -25.0% | 40.6% | 23/24 | 76 | 22.13 | 3.79 | 6,020 | 35,117 | 1 Divine → 10.30 Chaos → 3.43 Item → 1.17 Divine |
+| CurrencyMagicQuality | D→C | 211.8% | 1440.0% | -87.3% | 150.1% | 20/23 | 86 | 1.26 | 2.67 | 72,303 | 34,131 | 1 Divine → 10.30 Chaos → 68.16 Item → 3.12 Divine |
+| CurrencyJewelleryQualityAttack | D→C | 10.0% | 83.3% | -25.0% | 38.9% | 17/22 | 36 | 20.96 | 2.09 | 4,246 | 42,547 | 1 Divine → 10.30 Chaos → 1.72 Item → 1.10 Divine |
+| CurrencyArmourQuality | D→C | 40.3% | 270.9% | -77.5% | 82.1% | 19/24 | 508 | 3.98 | 1.61 | 130,431 | 323,291 | 1 Divine → 10.30 Chaos → 127.66 Item → 1.40 Divine |
+| CurrencyVerisiumMetal1 | D→C | 194.6% | 251.1% | -28.2% | 148.7% | 16/23 | 9400 | 0.68 | 1.32 | 13,848,993 | 7,117,589 | 1 Divine → 10.30 Chaos → 13844.99 Item → 2.95 Divine |
+| OmenSellVendorRandomise | D→C | 19.4% | 120.0% | -35.7% | 16.7% | 21/24 | 42 | 6.11 | 1.18 | 9,472 | 48,947 | 1 Divine → 10.30 Chaos → 6.87 Item → 1.19 Divine |
+| SkillGemUncut18 | D→C | 93.2% | 175.0% | 12.5% | 192.2% | 17/17 | 36 | 1.16 | 1.09 | 34,104 | 36,598 | 1 Divine → 10.30 Chaos → 30.91 Item → 1.93 Divine |
+| CurrencyAddSkillGemSocket4 | D→C | 13.7% | 3090.0% | -59.1% | 47.2% | 16/23 | 56 | 4.66 | 0.64 | 14,579 | 106,359 | 1 Divine → 10.30 Chaos → 12.02 Item → 1.14 Divine |
+| OmenOnPerfectEssencePrefix | D→C | 3.7% | 175.0% | -67.9% | 53.3% | 19/24 | 20 | 6.75 | 0.25 | 5,440 | 147,973 | 1 Divine → 10.30 Chaos → 2.96 Item → 1.04 Divine |
 
-## Rohdaten der obersten 5 Zeilen (Stunde 1796623200)
+## Rohdaten der obersten 5 Zeilen (Stunde 1796673600)
 
 ```
-Metadata/Items/MapFragments/CurrencyAfflictionFragment  Divine->Chaos
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,56204,4517,279857,10100,292895,14242,12,1,13,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/MapFragments/CurrencyAfflictionFragment,1242,97,720,86,840,226,10,1,13,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/MapFragments/CurrencyAfflictionFragment,609,212,3490,1006,3867,1049,2,1,4,1
-Metadata/Items/Currency/OmenOnChaosLowestLevelMod  Divine->Chaos
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,56204,4517,279857,10100,292895,14242,12,1,13,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/OmenOnChaosLowestLevelMod,Metadata/Items/Currency/CurrencyRerollRare,30,5782,79,12189,91,16559,1,209,1,190
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/OmenOnChaosLowestLevelMod,Metadata/Items/Currency/CurrencyModValues,136,2501,754,17268,794,19276,1,22,1,17
-Metadata/Items/Currency/Abyss/AbyssPinnacleKey  Divine->Chaos
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,56204,4517,279857,10100,292895,14242,12,1,13,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/Abyss/AbyssPinnacleKey,1258,47,2415,105,3761,166,25,1,29,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/Abyss/AbyssPinnacleKey,216,63,1317,863,1617,1078,3,1,4,1
-Metadata/Items/Currency/CurrencyFractureRare  Divine->Chaos
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,56204,4517,279857,10100,292895,14242,12,1,13,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyFractureRare,1883,24,9165,163,11349,191,74,1,83,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyFractureRare,677,78,17578,1041,17747,1277,8,1,9,1
 Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod  Divine->Chaos
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,56204,4517,279857,10100,292895,14242,12,1,13,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod,3606,30,12102,260,30529,317,117,1,126,1
-  1796623200,2026-12-07 06:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod,2465,229,16799,1353,17720,1596,10,1,12,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,31734,3080,182430,47755,188402,48349,9,1,11,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod,2419,20,10314,74,11166,119,120,1,122,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod,4169,278,28869,61,29865,115,13,1,19,1
+Metadata/Items/Currency/CurrencyUpgradeRandomly  Divine->Chaos
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,31734,3080,182430,47755,188402,48349,9,1,11,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyUpgradeRandomly,76,246,199,1103,299,1160,1,10,1,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyUpgradeRandomly,1074,5647,17,3387,588,8377,1,30,1,2
+Metadata/Items/Gems/SupportGemUncut5  Divine->Chaos
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,31734,3080,182430,47755,188402,48349,9,1,11,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Gems/SupportGemUncut5,Metadata/Items/Currency/CurrencyRerollRare,302,751,408,758,491,937,1,7,1,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Gems/SupportGemUncut5,Metadata/Items/Currency/CurrencyModValues,734,248,10379,24,10808,244,1,1,9,1
+Metadata/Items/Currency/CurrencyJewelleryQualityCold  Divine->Chaos
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,31734,3080,182430,47755,188402,48349,9,1,11,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyJewelleryQualityCold,Metadata/Items/Currency/CurrencyRerollRare,160,16,20,619,20,634,10,1,10,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyJewelleryQualityCold,Metadata/Items/Currency/CurrencyModValues,135,27,4160,28,4285,28,5,1,5,1
+Metadata/Items/Currency/CurrencyAddEquipmentSocket  Divine->Chaos
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,31734,3080,182430,47755,188402,48349,9,1,11,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyAddEquipmentSocket,56,628,0,4847,50,6081,1,12,1,1
+  1796673600,2026-12-07 20:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyAddEquipmentSocket,122,2661,7,3487,7,6041,6,175,5,93
 ```
