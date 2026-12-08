@@ -61,6 +61,10 @@ GOLD = {
     "OmenOnAnnulRemoveAbyssMod": 1000,
     "OmenOnAbyssVeilAllAndCorrupt": 1000,      # Omen of Putrefaction
     "OmenSellVendorRandomise": 120,            # Omen of Gambling
+    "OmenOnChaosMapMonsterRarity": 450,        # Omen of Chaotic Monsters
+    "OmenOnChaosMapItemRarity": 450,           # Omen of Chaotic Rarity
+    "OmenOnAbyssRerollOptions": 1000,          # Omen of Abyssal Echoes
+    "CurrencyRerollRare2": 500,                # Greater Chaos Orb
     # Runen, Gems, Schlüssel
     "RuneEnhanceGreater": 750,                 # Greater Iron Rune
     "SkillGemUncut19": 4010,
@@ -128,6 +132,9 @@ NAMES = {
     "OmenOnAbyssRerollOptions": "Omen of Abyssal Echoes",
     "OmenOnAbyssVeilAllAndCorrupt": "Omen of Putrefaction",
     "OmenSellVendorRandomise": "Omen of Gambling",
+    "OmenOnChaosMapMonsterRarity": "Omen of Chaotic Monsters",
+    "OmenOnChaosMapItemRarity": "Omen of Chaotic Rarity",
+    "CurrencyRerollRare2": "Greater Chaos Orb",
     "RuneEnhanceGreater": "Greater Iron Rune",
     "AbyssPinnacleKey": "Kulemak's Invitation",
     "RitualPinnacleKey": "An Audience with the King",
