@@ -1,4 +1,6 @@
 import csv, glob
+import html as _html
+import re as _re
 from datetime import datetime, timezone
 
 CHAOS = "Metadata/Items/Currency/CurrencyRerollRare"
@@ -7,99 +9,130 @@ EXALTED = "Metadata/Items/Currency/CurrencyAddModToRare"
 
 HUBS = {CHAOS: "Chaos", DIVINE: "Divine", EXALTED: "Exalted"}
 
+
+def short(cid):
+    """Letzter Teil der ID, z.B. 'CurrencyModValues'."""
+    return cid.split("/")[-1]
+
+
 # Gold-Kosten pro EINER Einheit, die du BEKOMMST (im Spiel abgelesen).
-# Weitere Items kannst du unten ergänzen, siehe Beispiel.
+# Der Schlüssel ist der letzte Teil der ID (Mauszeiger über den Item-Namen auf der Webseite zeigt die volle ID).
 GOLD = {
-    DIVINE: 800,
-    CHAOS: 160,
-    EXALTED: 120,
-    # Specific overrides
-    "Metadata/Items/Currency/CurrencyAddModToMagic3": 180,          # Perfect Orb of Augmentation
-    "Metadata/Items/Currency/CurrencyUpgradeToMagic3": 450,        # Perfect Orb of Transmutation
-    "Metadata/Items/Currency/CurrencyAddModToRare2": 360,          # Greater Exalted Orb
-    "Metadata/Items/Currency/CurrencyUpgradeMagicToRare": 120,     # Regal Orb
-    "Metadata/Items/Currency/CurrencyUpgradeMagicToRare2": 360,    # Greater Regal Orb
-    "Metadata/Items/Currency/CurrencyUpgradeToRare": 200,          # Orb of Alchemy
-    "Metadata/Items/Currency/CurrencyCorrupt": 160,               # Vaal Orb
-    # Map omens (450g each)
-    "Metadata/Items/Currency/OmenChaosMapItemRarity": 450,
-    "Metadata/Items/Currency/OmenChaosMapMonsterEffectiveness": 450,
-    "Metadata/Items/Currency/OmenChaosMapPackSize": 450,
-    # Screenshot items (1000g each)
-    "Metadata/Items/Currency/OmenAnnullRemoveAbyssMod": 1000,
-    "Metadata/Items/Currency/CurrencyAddModToRare3": 1000,
-    "Metadata/Items/Currency/CurrencyFractureRare": 1000,
-    "Metadata/Items/Currency/CurrencyRemoveMod": 1000,
-    # Catalysts (1000g each)
-    "Metadata/Items/Currency/CurrencyJewelleryQualityChaos": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityCold": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityFire": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityLightning": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityLife": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityMana": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityDefences": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityPhysical": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityAttack": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityCaster": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualitySpeed": 1000,
-    "Metadata/Items/Currency/CurrencyJewelleryQualityAttribute": 1000,
+    # Währungen
+    "CurrencyModValues": 800,                  # Divine Orb
+    "CurrencyRerollRare": 160,                 # Chaos Orb
+    "CurrencyAddModToRare": 120,               # Exalted Orb
+    "CurrencyAddModToRare2": 360,              # Greater Exalted Orb
+    "CurrencyAddModToRare3": 1000,             # Perfect Exalted Orb
+    "CurrencyAddModToMagic3": 180,             # Perfect Orb of Augmentation
+    "CurrencyUpgradeToMagic3": 450,            # Perfect Orb of Transmutation
+    "CurrencyUpgradeToRare": 200,              # Orb of Alchemy
+    "CurrencyUpgradeMagicToRare": 120,         # Regal Orb
+    "CurrencyUpgradeMagicToRare2": 360,        # Greater Regal Orb
+    "CurrencyRemoveMod": 1000,                 # Orb of Annulment
+    "CurrencyFractureRare": 1000,              # Fracturing Orb
+    "CurrencyCorrupt": 160,                    # Vaal Orb
+    "CurrencyUpgradeRandomly": 1000,           # Orb of Chance
+    "CurrencyWeaponQuality": 500,              # Blacksmith's Whetstone
+    "CurrencyArmourQuality": 250,              # Armourer's Scrap
+    "CurrencyMagicQuality": 500,               # Arcanist's Etcher
+    "CurrencyAddSkillGemSocket2": 600,         # Greater Jeweller's Orb
+    "CurrencyAddSkillGemSocket4": 600,         # Greater Jeweller's Orb
+    "CurrencyAddSkillGemSocket3": 1000,        # Perfect Jeweller's Orb
+    "CurrencyAddSkillGemSocket5": 1000,        # Perfect Jeweller's Orb
+    "CurrencyVerisiumMetal1": 10,              # Verisium
+    # Katalysatoren
+    "CurrencyJewelleryQualityLife": 100,       # Flesh Catalyst
+    "CurrencyJewelleryQualityChaos": 100,
+    "CurrencyJewelleryQualityCold": 100,
+    "CurrencyJewelleryQualityFire": 100,
+    "CurrencyJewelleryQualityLightning": 100,
+    "CurrencyJewelleryQualityMana": 100,
+    "CurrencyJewelleryQualityDefences": 100,
+    "CurrencyJewelleryQualityPhysical": 100,
+    "CurrencyJewelleryQualityAttack": 100,
+    "CurrencyJewelleryQualityCaster": 100,
+    "CurrencyJewelleryQualitySpeed": 100,
+    "CurrencyJewelleryQualityAttribute": 100,
+    # Omen
+    "OmenOnChaosMapMonsterEffectiveness": 450, # Omen of Chaotic Effectiveness
+    "OmenOnChaosMapPackSize": 450,             # Omen of Chaotic Quantity
+    "OmenChaosMapItemRarity": 450,             # Omen of Chaotic Rarity
+    "OmenOnAnnulRemoveAbyssMod": 1000,
+    "OmenOnAbyssVeilAllAndCorrupt": 1000,      # Omen of Putrefaction
+    "OmenSellVendorRandomise": 120,            # Omen of Gambling
+    # Runen, Gems, Schlüssel
+    "RuneEnhanceGreater": 750,                 # Greater Iron Rune
+    "SkillGemUncut19": 4010,
+    "SupportGemUncut5": 500,
+    "AbyssPinnacleKey": 1500,                  # Kulemak's Invitation
+    "RitualPinnacleEffigyPiece": 1000,         # Call of the Shadows
+    "VaultKeyWorldDrop": 1000,                 # Twilight Reliquary Key
 }
 
-# Echte In-Game-Namen für PoE 2 Items (kannst du jederzeit ergänzen)
+# Echte In-Game-Namen (Schlüssel = letzter Teil der ID)
 NAMES = {
-    "Metadata/Items/Currency/CurrencyRerollRare": "Chaos Orb",
-    "Metadata/Items/Currency/CurrencyModValues": "Divine Orb",
-    "Metadata/Items/Currency/CurrencyAddModToRare": "Exalted Orb",
-    "Metadata/Items/Currency/CurrencyAddModToRare2": "Greater Exalted Orb",
-    "Metadata/Items/Currency/CurrencyAddModToRare3": "Perfect Exalted Orb",
-    "Metadata/Items/Currency/CurrencyAddModToMagic": "Orb of Augmentation",
-    "Metadata/Items/Currency/CurrencyAddModToMagic2": "Greater Orb of Augmentation",
-    "Metadata/Items/Currency/CurrencyAddModToMagic3": "Perfect Orb of Augmentation",
-    "Metadata/Items/Currency/CurrencyUpgradeToMagic": "Orb of Transmutation",
-    "Metadata/Items/Currency/CurrencyUpgradeToMagic2": "Greater Orb of Transmutation",
-    "Metadata/Items/Currency/CurrencyUpgradeToMagic3": "Perfect Orb of Transmutation",
-    "Metadata/Items/Currency/CurrencyUpgradeToRare": "Orb of Alchemy",
-    "Metadata/Items/Currency/CurrencyUpgradeToRare2": "Greater Orb of Alchemy",
-    "Metadata/Items/Currency/CurrencyUpgradeToRare3": "Perfect Orb of Alchemy",
-    "Metadata/Items/Currency/CurrencyUpgradeMagicToRare": "Regal Orb",
-    "Metadata/Items/Currency/CurrencyUpgradeMagicToRare2": "Greater Regal Orb",
-    "Metadata/Items/Currency/CurrencyUpgradeMagicToRare3": "Perfect Regal Orb",
-    "Metadata/Items/Currency/CurrencyRemoveMod": "Orb of Annulment",
-    "Metadata/Items/Currency/CurrencyFractureRare": "Fracturing Orb",
-    "Metadata/Items/Currency/CurrencyCorrupt": "Vaal Orb",
-    "Metadata/Items/Currency/CurrencyDuplicate": "Mirror of Kalandra",
-    "Metadata/Items/Currency/CurrencyChance": "Orb of Chance",
-    "Metadata/Items/Currency/CurrencyWeaponQuality": "Blacksmith's Whetstone",
-    "Metadata/Items/Currency/CurrencyArmourQuality": "Armourer's Scrap",
-    "Metadata/Items/Currency/CurrencyFlaskQuality": "Glassblower's Bauble",
-    "Metadata/Items/Currency/CurrencyGemQuality": "Gemcutter's Prism",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityChaos": "Chaos Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityCold": "Tul's Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityFire": "Xoph's Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityLightning": "Esh's Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityLife": "Flesh Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityMana": "Neural Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityDefences": "Carapace Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityPhysical": "Uul-Netol's Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityAttack": "Reaver Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityCaster": "Sibilant Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualitySpeed": "Skittering Catalyst",
-    "Metadata/Items/Currency/CurrencyJewelleryQualityAttribute": "Adaptive Catalyst",
-    "Metadata/Items/Currency/CurrencyAddSkillGemSocket": "Lesser Jeweller's Orb",
-    "Metadata/Items/Currency/CurrencyAddSkillGemSocket2": "Greater Jeweller's Orb",
-    "Metadata/Items/Currency/CurrencyAddSkillGemSocket3": "Perfect Jeweller's Orb",
-    "Metadata/Items/Currency/CurrencyAddSkillGemSocket4": "Greater Jeweller's Orb",
-    "Metadata/Items/Currency/CurrencyAddSkillGemSocket5": "Perfect Jeweller's Orb",
-    "Metadata/Items/Currency/CurrencyBreachShard": "Breach Splinter",
-    "Metadata/Items/Currency/CurrencyRerollRemnant": "Exotic Coinage",
-    "Metadata/Items/Currency/OmenAnnullRemoveAbyssMod": "Omen of Light",
-    "Metadata/Items/Currency/OmenChaosLowestLevelMod": "Omen of Whittling",
-    "Metadata/Items/Currency/OmenChaosMapItemRarity": "Omen of Chaotic Rarity",
-    "Metadata/Items/Currency/OmenChaosMapMonsterEffectiveness": "Omen of Chaotic Monsters",
-    "Metadata/Items/Currency/OmenChaosMapPackSize": "Omen of Chaotic Quantity",
-    "Metadata/Items/Currency/OmenExaltAddTwoMods": "Omen of Greater Exaltation",
-    "Metadata/Items/Currency/OmenOnAbyssRerollOptions": "Omen of Abyssal Echoes",
-    "Metadata/Items/Currency/RitualPinnacleKey": "An Audience with the King",
+    "CurrencyRerollRare": "Chaos Orb",
+    "CurrencyModValues": "Divine Orb",
+    "CurrencyAddModToRare": "Exalted Orb",
+    "CurrencyAddModToRare2": "Greater Exalted Orb",
+    "CurrencyAddModToRare3": "Perfect Exalted Orb",
+    "CurrencyAddModToMagic": "Orb of Augmentation",
+    "CurrencyAddModToMagic2": "Greater Orb of Augmentation",
+    "CurrencyAddModToMagic3": "Perfect Orb of Augmentation",
+    "CurrencyUpgradeToMagic": "Orb of Transmutation",
+    "CurrencyUpgradeToMagic2": "Greater Orb of Transmutation",
+    "CurrencyUpgradeToMagic3": "Perfect Orb of Transmutation",
+    "CurrencyUpgradeToRare": "Orb of Alchemy",
+    "CurrencyUpgradeToRare2": "Greater Orb of Alchemy",
+    "CurrencyUpgradeToRare3": "Perfect Orb of Alchemy",
+    "CurrencyUpgradeMagicToRare": "Regal Orb",
+    "CurrencyUpgradeMagicToRare2": "Greater Regal Orb",
+    "CurrencyUpgradeMagicToRare3": "Perfect Regal Orb",
+    "CurrencyRemoveMod": "Orb of Annulment",
+    "CurrencyFractureRare": "Fracturing Orb",
+    "CurrencyCorrupt": "Vaal Orb",
+    "CurrencyDuplicate": "Mirror of Kalandra",
+    "CurrencyUpgradeRandomly": "Orb of Chance",
+    "CurrencyWeaponQuality": "Blacksmith's Whetstone",
+    "CurrencyArmourQuality": "Armourer's Scrap",
+    "CurrencyFlaskQuality": "Glassblower's Bauble",
+    "CurrencyGemQuality": "Gemcutter's Prism",
+    "CurrencyMagicQuality": "Arcanist's Etcher",
+    "CurrencyJewelleryQualityChaos": "Chaos Catalyst",
+    "CurrencyJewelleryQualityCold": "Tul's Catalyst",
+    "CurrencyJewelleryQualityFire": "Xoph's Catalyst",
+    "CurrencyJewelleryQualityLightning": "Esh's Catalyst",
+    "CurrencyJewelleryQualityLife": "Flesh Catalyst",
+    "CurrencyJewelleryQualityMana": "Neural Catalyst",
+    "CurrencyJewelleryQualityDefences": "Carapace Catalyst",
+    "CurrencyJewelleryQualityPhysical": "Uul-Netol's Catalyst",
+    "CurrencyJewelleryQualityAttack": "Reaver Catalyst",
+    "CurrencyJewelleryQualityCaster": "Sibilant Catalyst",
+    "CurrencyJewelleryQualitySpeed": "Skittering Catalyst",
+    "CurrencyJewelleryQualityAttribute": "Adaptive Catalyst",
+    "CurrencyAddSkillGemSocket": "Lesser Jeweller's Orb",
+    "CurrencyAddSkillGemSocket2": "Greater Jeweller's Orb",
+    "CurrencyAddSkillGemSocket3": "Perfect Jeweller's Orb",
+    "CurrencyAddSkillGemSocket4": "Greater Jeweller's Orb",
+    "CurrencyAddSkillGemSocket5": "Perfect Jeweller's Orb",
+    "CurrencyBreachShard": "Breach Splinter",
+    "CurrencyRerollRemnant": "Exotic Coinage",
+    "CurrencyVerisiumMetal1": "Verisium",
+    "OmenOnAnnulRemoveAbyssMod": "Omen of Light",
+    "OmenChaosLowestLevelMod": "Omen of Whittling",
+    "OmenChaosMapItemRarity": "Omen of Chaotic Rarity",
+    "OmenOnChaosMapMonsterEffectiveness": "Omen of Chaotic Effectiveness",
+    "OmenOnChaosMapPackSize": "Omen of Chaotic Quantity",
+    "OmenExaltAddTwoMods": "Omen of Greater Exaltation",
+    "OmenOnAbyssRerollOptions": "Omen of Abyssal Echoes",
+    "OmenOnAbyssVeilAllAndCorrupt": "Omen of Putrefaction",
+    "OmenSellVendorRandomise": "Omen of Gambling",
+    "RuneEnhanceGreater": "Greater Iron Rune",
+    "AbyssPinnacleKey": "Kulemak's Invitation",
+    "RitualPinnacleKey": "An Audience with the King",
+    "RitualPinnacleEffigyPiece": "Call of the Shadows",
+    "VaultKeyWorldDrop": "Twilight Reliquary Key",
 }
 
 MIN_VOL = 20         # Mindestmenge des Items, die in der Stunde gehandelt wurde
@@ -109,7 +142,22 @@ MIDDLE_HUBS = [CHAOS]   # Zwischenwährungen; Start und Ende sind immer Divine
 
 
 def name(cid):
-    return HUBS.get(cid, cid.split("/")[-1])
+    return HUBS.get(cid, short(cid))
+
+
+def pretty(cid):
+    """Schöner Anzeigename: echter Spielname, sonst eine lesbare Form der ID."""
+    s = short(cid)
+    if s in NAMES:
+        return NAMES[s]
+    m = _re.fullmatch(r"SkillGemUncut(\d+)", s)
+    if m:
+        return f"Uncut Skill Gem (Lv {m.group(1)})"
+    m = _re.fullmatch(r"SupportGemUncut(\d+)", s)
+    if m:
+        return f"Uncut Support Gem (Lv {m.group(1)})"
+    s = _re.sub(r"^(Currency|Omen)", lambda mm: mm.group(1) + " ", s)
+    return _re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", s).replace("  ", " ").strip()
 
 
 def num(x):
@@ -172,9 +220,9 @@ def cycle(mk, h1, h2, x):
     if not (l1 and l2 and l3):
         return None
     pnl = [(l1[i] * l2[i] * l3[i] - 1) * 100 for i in range(3)]
-    s1 = l1[0]
-    s2 = l1[0] * l2[0]
-    s3 = l1[0] * l2[0] * l3[0]
+    s1 = l1[0]                       # Menge h2, die du für 1 h1 bekommst
+    s2 = l1[0] * l2[0]               # Menge Item
+    s3 = l1[0] * l2[0] * l3[0]       # Menge h1 am Ende
 
     # Wie viele Einheiten von h1 entsprechen 1 Divine?
     if h1 == DIVINE:
@@ -183,13 +231,16 @@ def cycle(mk, h1, h2, x):
         to_div = leg(mk, h1, DIVINE)
         units = 1 / to_div[0] if to_div else None
 
+    # Gold wird pro BEKOMMENER Einheit bezahlt, bei jedem der drei Schritte:
+    #   Schritt 1: s1 Stück h2 bekommen, Schritt 2: s2 Stück Item, Schritt 3: s3 Stück h1.
     gold = None
-    gold_known = True
+    item_gold = GOLD.get(short(x))
+    gold_known = item_gold is not None
     if units is not None:
         gold = units * (
-            s1 * GOLD.get(h2, 1000)
-            + s2 * GOLD.get(x, 1000)
-            + s3 * GOLD.get(h1, 1000)
+            s1 * GOLD[short(h2)]
+            + s2 * (item_gold or 0)
+            + s3 * GOLD[short(h1)]
         )
 
     vol = min(vol_of(mk, x, h2), vol_of(mk, x, h1))
@@ -225,6 +276,18 @@ for h1, h2 in [(DIVINE, m) for m in MIDDLE_HUBS]:
 
 results.sort(key=lambda t: t[0][SORT_BY], reverse=True)
 
+
+def gold_texts(now):
+    """Gold/d und Gold je Gewinn-d als Text. Ein + heißt: Item-Gold fehlt, Wert ist ein Mindestwert."""
+    if now["gold"] is None:
+        return "?", "?"
+    plus = "" if now["gold_known"] else "+"
+    gold_txt = f"{now['gold']:,.0f}{plus}"
+    profit_d = now["avg"] / 100
+    gpp_txt = f"{now['gold'] / profit_d:,.0f}{plus}" if profit_d > 0 else "-"
+    return gold_txt, gpp_txt
+
+
 # 4) Bericht schreiben
 stamp = datetime.fromtimestamp(latest, timezone.utc).strftime("%Y-%m-%d %H:%M")
 lines = [
@@ -232,31 +295,22 @@ lines = [
     "",
     f"Daten der Stunde {stamp} UTC (jeweils letzte abgeschlossene Stunde).",
     "Schätzung aus Stundenwerten. Keine Garantie, dass der Flip noch möglich ist.",
-    "Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL Ø. "
-    "Gold/d = Gold-Kosten für einen Kreislauf mit 1 Divine Einsatz. "
+    "Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL. "
+    "Gold/d = Gold-Kosten für einen Kreislauf mit 1 Divine Einsatz (alle drei Schritte). "
     "Ein Plus-Zeichen heißt: Gold-Kosten des Items sind noch nicht eingetragen, der Wert ist nur ein Mindestwert.",
     "",
-    "| Item | Weg | PnL Ø | Best-Case | Worst-Case | 24h Ø | Gehalten | Vol | Fits d | Max Gewinn d | Gold/d | Gold je Gewinn-d | Ablauf |",
-    "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+    "| Item | Weg | PnL | 24h Ø | Gehalten | Vol | Fits d | Max Gewinn d | Gold/d | Gold je Gewinn-d | Ablauf |",
+    "|---|---|---|---|---|---|---|---|---|---|---|",
 ]
 for now, series, h1, h2, x in results[:TOP]:
     n1, n2 = name(h1), name(h2)
     avg24 = sum(series) / len(series)
     held = sum(1 for s in series if s > 0)
     ablauf = f"1 {n1} → {now['s1']:.2f} {n2} → {now['s2']:.2f} Item → {now['s3']:.2f} {n1}"
-
-    if now["gold"] is None:
-        gold_txt, gpp_txt = "?", "?"
-    else:
-        plus = "" if now["gold_known"] else "+"
-        gold_txt = f"{now['gold']:,.0f}{plus}"
-        profit_d = now["avg"] / 100
-        gpp_txt = f"{now['gold'] / profit_d:,.0f}{plus}" if profit_d > 0 else "-"
-
+    gold_txt, gpp_txt = gold_texts(now)
     lines.append(
-        f"| {name(x)} | {n1[0]}→{n2[0]} | {now['avg']:.1f}% | {now['best']:.1f}% | "
-        f"{now['worst']:.1f}% | {avg24:.1f}% | {held}/{len(series)} | {now['vol']:.0f} | "
-        f"{now['fits_d']:.2f} | {now['maxprofit']:.2f} | "
+        f"| {pretty(x)} | {n1[0]}→{n2[0]} | {now['avg']:.1f}% | {avg24:.1f}% | "
+        f"{held}/{len(series)} | {now['vol']:.0f} | {now['fits_d']:.2f} | {now['maxprofit']:.2f} | "
         f"{gold_txt} | {gpp_txt} | {ablauf} |"
     )
 
@@ -275,26 +329,15 @@ with open("report.md", "a", encoding="utf-8") as f:
             f.write("  " + ",".join(r.values()) + "\n")
     f.write("```\n")
 
+
 # 6) Schöne Webseite (index.html) im Stil eines Terminal-Tools
-import html as _html
-import re as _re
-
-
-def _pretty(cid):
-    if cid in NAMES:
-        return NAMES[cid]
-    if cid in HUBS:
-        return HUBS[cid]
-    n = name(cid)
-    n = _re.sub(r"^(Currency|Omen)", lambda m: m.group(1) + " ", n)
-    return _re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", n).replace("  ", " ").strip()
-
 def _fmt(v):
     if v >= 100:
         return f"{v:.0f}"
     if v >= 10:
         return f"{v:.1f}"
     return f"{v:.2f}"
+
 
 dc_leg = leg(hours[latest], DIVINE, CHAOS)
 dc_txt = (
@@ -304,7 +347,7 @@ dc_txt = (
 )
 
 head = [
-    "Item", "Weg", "PnL", "Best", "Worst", "24h Ø", "Gehalten", "Fits d",
+    "Item", "Weg", "PnL", "24h Ø", "Gehalten", "Fits d",
     "Vol", "Max Gewinn d", "Gold/d", "Gold je Gewinn-d", "Playbook",
 ]
 trs = []
@@ -316,20 +359,11 @@ for now, series, h1, h2, x in results[:TOP]:
         f"1{c1}→{_fmt(now['s1'])}{c2}, {_fmt(now['s1'])}{c2}→{_fmt(now['s2'])}, "
         f"{_fmt(now['s2'])}→{_fmt(now['s3'])}{c1}"
     )
-    if now["gold"] is None:
-        gold_txt, gpp_txt = "?", "?"
-    else:
-        plus = "" if now["gold_known"] else "+"
-        gold_txt = f"{now['gold']:,.0f}{plus}"
-        pd_ = now["avg"] / 100
-        gpp_txt = f"{now['gold'] / pd_:,.0f}{plus}" if pd_ > 0 else "-"
-    worst_cls = ' class="neg"' if now["worst"] < 0 else ""
+    gold_txt, gpp_txt = gold_texts(now)
     cells = [
-        f'<td title="{_html.escape(x)}">{_html.escape(_pretty(x))}</td>',
+        f'<td title="{_html.escape(x)}">{_html.escape(pretty(x))}</td>',
         f"<td>{c1}→{c2}</td>",
         f"<td>{now['avg']:.1f}%</td>",
-        f"<td>{now['best']:.1f}%</td>",
-        f"<td{worst_cls}>{now['worst']:.1f}%</td>",
         f"<td>{avg24:.1f}%</td>",
         f"<td>{held}/{len(series)}</td>",
         f"<td>{now['fits_d']:.2f}</td>",
@@ -349,12 +383,12 @@ page = f"""<!DOCTYPE html>
   body {{ background:#14161a; color:#4da3ff; font:13px Consolas, Menlo, monospace; margin:16px; }}
   h1 {{ font-size:16px; margin:0 0 4px; }}
   p.meta {{ color:#8aa4c0; margin:0 0 14px; }}
+  .rate-banner {{ margin:0 0 2px; }}
   .wrap {{ overflow-x:auto; }}
   table {{ border-collapse:collapse; border:1px solid #1f6feb; }}
   th, td {{ border:1px solid #1f6feb; padding:9px 12px; text-align:left; white-space:nowrap; }}
   th {{ font-weight:normal; color:#7cc0ff; }}
   tr:hover td {{ background:#1b2230; }}
-  td.neg {{ color:#ff7b72; }}
   details {{ margin-top:14px; color:#8aa4c0; max-width:900px; }}
 </style></head><body>
 <h1>Faustus Flips – Divine → Chaos → Item → Divine</h1>
@@ -365,10 +399,9 @@ page = f"""<!DOCTYPE html>
 {chr(10).join(trs)}
 </table></div>
 <details><summary>Spalten erklärt</summary>
-<p>PnL = Gewinn mit Durchschnittspreisen. Best/Worst = günstigste/ungünstigste Preise der Stunde.
-24h Ø = Durchschnitts-PnL der letzten 24 Stunden. Gehalten = Stunden im Plus.
+<p>PnL = Gewinn mit Durchschnittspreisen. 24h Ø = Durchschnitts-PnL der letzten 24 Stunden. Gehalten = Stunden im Plus.
 Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL.
-Gold/d = Gold für einen Kreislauf mit 1 Divine. Ein + hinter der Zahl: Gold-Kosten des Items fehlen, Wert ist ein Mindestwert.</p>
+Gold/d = Gold für einen Kreislauf mit 1 Divine, alle drei Schritte eingerechnet. Ein + hinter der Zahl: Gold-Kosten des Items fehlen, Wert ist ein Mindestwert.</p>
 </details>
 </body></html>"""
 
