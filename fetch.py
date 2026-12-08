@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 BASE = "https://web.poecdn.com/api/currency-exchange/poe2"
 HEADERS = {"User-Agent": "faustus-flips/1.0 (contact: github.com/icaptainuseless)"}
-LEAGUE = "Runes of Aldur"  # leer lassen = die Liga mit den meisten Märkten wird automatisch gewählt
+LEAGUE = "Standard"  # leer lassen = die Liga mit den meisten Märkten wird automatisch gewählt
 STATE_FILE = "data/state.json"
 BACKFILL_HOURS = 24      # beim ersten Lauf: so viele Stunden rückwirkend holen
 MAX_HOURS_PER_RUN = 48   # Sicherheitsgrenze pro Lauf
