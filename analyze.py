@@ -291,4 +291,4 @@ results.sort(key=lambda t: t[0][SORT_BY], reverse=True)
 def gold_per_profit(now):
     """Gold-Kosten je 1 Divine Gewinn. Ein + heißt: Item-Gold fehlt, Wert ist ein Mindestwert."""
     profit_d = now["avg"] / 100
-    if now["gold"] is None or profit_d
+    if now["gold"] is None or not profit_d > 0:
