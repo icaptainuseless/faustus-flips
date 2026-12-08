@@ -57,7 +57,6 @@ GOLD = {
     # Omen
     "OmenOnChaosMapMonsterEffectiveness": 450, # Omen of Chaotic Effectiveness
     "OmenOnChaosMapPackSize": 450,             # Omen of Chaotic Quantity
-    "OmenChaosMapItemRarity": 450,             # Omen of Chaotic Rarity
     "OmenOnAnnulRemoveAbyssMod": 1000,
     "OmenOnAbyssVeilAllAndCorrupt": 1000,      # Omen of Putrefaction
     "OmenSellVendorRandomise": 120,            # Omen of Gambling
@@ -125,7 +124,6 @@ NAMES = {
     "CurrencyVerisiumMetal1": "Verisium",
     "OmenOnAnnulRemoveAbyssMod": "Omen of Light",
     "OmenChaosLowestLevelMod": "Omen of Whittling",
-    "OmenChaosMapItemRarity": "Omen of Chaotic Rarity",
     "OmenOnChaosMapMonsterEffectiveness": "Omen of Chaotic Effectiveness",
     "OmenOnChaosMapPackSize": "Omen of Chaotic Quantity",
     "OmenExaltAddTwoMods": "Omen of Greater Exaltation",
@@ -144,7 +142,9 @@ NAMES = {
 
 MIN_VOL = 20         # Mindestmenge des Items, die in der Stunde gehandelt wurde
 TOP = 30             # so viele Zeilen im Bericht
-SORT_BY = "maxprofit"   # "maxprofit", "avg", "best" oder "worst"
+SORT_BY = "maxprofit"   # "maxprofit" = größter möglicher Gewinn jetzt zuerst; auch "avg" möglich
+HIDE_NEGATIVE_24H = True   # Flips mit negativem 24h-Durchschnitt ausblenden
+ONLY_POSITIVE_NOW = True   # nur Flips, die in der letzten Stunde im Plus waren
 MIDDLE_HUBS = [CHAOS]   # Zwischenwährungen; Start und Ende sind immer Divine
 
 
@@ -279,138 +279,16 @@ for h1, h2 in [(DIVINE, m) for m in MIDDLE_HUBS]:
             c = cycle(hours[h], h1, h2, x)
             if c:
                 series.append(c["avg"])
+        if ONLY_POSITIVE_NOW and now["avg"] <= 0:
+            continue
+        if HIDE_NEGATIVE_24H and sum(series) / len(series) <= 0:
+            continue
         results.append((now, series, h1, h2, x))
 
 results.sort(key=lambda t: t[0][SORT_BY], reverse=True)
 
 
-def gold_texts(now):
-    """Gold/d und Gold je Gewinn-d als Text. Ein + heißt: Item-Gold fehlt, Wert ist ein Mindestwert."""
-    if now["gold"] is None:
-        return "?", "?"
-    plus = "" if now["gold_known"] else "+"
-    gold_txt = f"{now['gold']:,.0f}{plus}"
+def gold_per_profit(now):
+    """Gold-Kosten je 1 Divine Gewinn. Ein + heißt: Item-Gold fehlt, Wert ist ein Mindestwert."""
     profit_d = now["avg"] / 100
-    gpp_txt = f"{now['gold'] / profit_d:,.0f}{plus}" if profit_d > 0 else "-"
-    return gold_txt, gpp_txt
-
-
-# 4) Bericht schreiben
-stamp = datetime.fromtimestamp(latest, timezone.utc).strftime("%Y-%m-%d %H:%M")
-lines = [
-    "# Flip-Bericht",
-    "",
-    f"Daten der Stunde {stamp} UTC (jeweils letzte abgeschlossene Stunde).",
-    "Schätzung aus Stundenwerten. Keine Garantie, dass der Flip noch möglich ist.",
-    "Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL. "
-    "Gold/d = Gold-Kosten für einen Kreislauf mit 1 Divine Einsatz (alle drei Schritte). "
-    "Ein Plus-Zeichen heißt: Gold-Kosten des Items sind noch nicht eingetragen, der Wert ist nur ein Mindestwert.",
-    "",
-    "| Item | Weg | PnL | 24h Ø | Gehalten | Vol | Fits d | Max Gewinn d | Gold/d | Gold je Gewinn-d | Ablauf |",
-    "|---|---|---|---|---|---|---|---|---|---|---|",
-]
-for now, series, h1, h2, x in results[:TOP]:
-    n1, n2 = name(h1), name(h2)
-    avg24 = sum(series) / len(series)
-    held = sum(1 for s in series if s > 0)
-    ablauf = f"1 {n1} → {now['s1']:.2f} {n2} → {now['s2']:.2f} Item → {now['s3']:.2f} {n1}"
-    gold_txt, gpp_txt = gold_texts(now)
-    lines.append(
-        f"| {pretty(x)} | {n1[0]}→{n2[0]} | {now['avg']:.1f}% | {avg24:.1f}% | "
-        f"{held}/{len(series)} | {now['vol']:.0f} | {now['fits_d']:.2f} | {now['maxprofit']:.2f} | "
-        f"{gold_txt} | {gpp_txt} | {ablauf} |"
-    )
-
-text = "\n".join(lines) + "\n"
-with open("report.md", "w", encoding="utf-8") as f:
-    f.write(text)
-print(text)
-
-# 5) Debug: Rohzeilen der obersten 5 Ergebnisse unten an den Bericht anhängen
-with open("report.md", "a", encoding="utf-8") as f:
-    f.write(f"\n## Rohdaten der obersten 5 Zeilen (Stunde {latest})\n\n```\n")
-    for now, series, h1, h2, x in results[:5]:
-        f.write(f"{x}  {name(h1)}->{name(h2)}\n")
-        for p, q in ((h1, h2), (h2, x), (x, h1)):
-            r = market(hours[latest], p, q)
-            f.write("  " + ",".join(r.values()) + "\n")
-    f.write("```\n")
-
-
-# 6) Schöne Webseite (index.html) im Stil eines Terminal-Tools
-def _fmt(v):
-    if v >= 100:
-        return f"{v:.0f}"
-    if v >= 10:
-        return f"{v:.1f}"
-    return f"{v:.2f}"
-
-
-dc_leg = leg(hours[latest], DIVINE, CHAOS)
-dc_txt = (
-    f"1 Divine = {dc_leg[0]:.2f} Chaos (Spanne: {dc_leg[2]:.2f}–{dc_leg[1]:.2f}c)"
-    if dc_leg
-    else "1 Divine = ? Chaos"
-)
-
-head = [
-    "Item", "Weg", "PnL", "24h Ø", "Gehalten", "Fits d",
-    "Vol", "Max Gewinn d", "Gold/d", "Gold je Gewinn-d", "Playbook",
-]
-trs = []
-for now, series, h1, h2, x in results[:TOP]:
-    c1, c2 = name(h1)[0].lower(), name(h2)[0].lower()
-    avg24 = sum(series) / len(series)
-    held = sum(1 for s in series if s > 0)
-    playbook = (
-        f"1{c1}→{_fmt(now['s1'])}{c2}, {_fmt(now['s1'])}{c2}→{_fmt(now['s2'])}, "
-        f"{_fmt(now['s2'])}→{_fmt(now['s3'])}{c1}"
-    )
-    gold_txt, gpp_txt = gold_texts(now)
-    cells = [
-        f'<td title="{_html.escape(x)}">{_html.escape(pretty(x))}</td>',
-        f"<td>{c1}→{c2}</td>",
-        f"<td>{now['avg']:.1f}%</td>",
-        f"<td>{avg24:.1f}%</td>",
-        f"<td>{held}/{len(series)}</td>",
-        f"<td>{now['fits_d']:.2f}</td>",
-        f"<td>{now['vol']:.0f}</td>",
-        f"<td>{now['maxprofit']:.2f}</td>",
-        f"<td>{gold_txt}</td>",
-        f"<td>{gpp_txt}</td>",
-        f"<td>{_html.escape(playbook)}</td>",
-    ]
-    trs.append("<tr>" + "".join(cells) + "</tr>")
-
-page = f"""<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Faustus Flips</title>
-<style>
-  body {{ background:#14161a; color:#4da3ff; font:13px Consolas, Menlo, monospace; margin:16px; }}
-  h1 {{ font-size:16px; margin:0 0 4px; }}
-  p.meta {{ color:#8aa4c0; margin:0 0 14px; }}
-  .rate-banner {{ margin:0 0 2px; }}
-  .wrap {{ overflow-x:auto; }}
-  table {{ border-collapse:collapse; border:1px solid #1f6feb; }}
-  th, td {{ border:1px solid #1f6feb; padding:9px 12px; text-align:left; white-space:nowrap; }}
-  th {{ font-weight:normal; color:#7cc0ff; }}
-  tr:hover td {{ background:#1b2230; }}
-  details {{ margin-top:14px; color:#8aa4c0; max-width:900px; }}
-</style></head><body>
-<h1>Faustus Flips – Divine → Chaos → Item → Divine</h1>
-<div class="rate-banner">{_html.escape(dc_txt)}</div>
-<p class="meta">Daten der Stunde {stamp} UTC (letzte abgeschlossene Stunde). Schätzung aus Stundenwerten, keine Garantie.</p>
-<div class="wrap"><table>
-<tr>{"".join(f"<th>{h}</th>" for h in head)}</tr>
-{chr(10).join(trs)}
-</table></div>
-<details><summary>Spalten erklärt</summary>
-<p>PnL = Gewinn mit Durchschnittspreisen. 24h Ø = Durchschnitts-PnL der letzten 24 Stunden. Gehalten = Stunden im Plus.
-Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL.
-Gold/d = Gold für einen Kreislauf mit 1 Divine, alle drei Schritte eingerechnet. Ein + hinter der Zahl: Gold-Kosten des Items fehlen, Wert ist ein Mindestwert.</p>
-</details>
-</body></html>"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(page)
+    if now["gold"] is None or profit_d
