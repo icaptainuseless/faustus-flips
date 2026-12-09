@@ -1,44 +1,40 @@
 # Flip-Bericht
 
-Daten der Stunde 2026-12-08 19:00 UTC (jeweils letzte abgeschlossene Stunde).
+Daten der Stunde 2026-12-09 03:00 UTC (jeweils letzte abgeschlossene Stunde).
 Schätzung aus Stundenwerten. Keine Garantie, dass der Flip noch möglich ist.
 Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL. Gold je Gewinn-d = Gold-Kosten (alle drei Schritte) für 1 Divine Gewinn. Ein Plus-Zeichen heißt: Gold-Kosten des Items sind noch nicht eingetragen, der Wert ist nur ein Mindestwert.
 
 | Item | Weg | PnL | 24h Ø | Gehalten | Vol | Fits d | Max Gewinn d | Gold je Gewinn-d | Ablauf |
 |---|---|---|---|---|---|---|---|---|---|
-| Kulemak's Invitation | D→C | 67.5% | 340.4% | 14/15 | 45 | 178.63 | 120.60 | 3,837 | 1 Divine → 5.45 Chaos → 0.25 Item → 1.68 Divine |
-| Perfect Orb of Augmentation | D→C | 430.5% | 185.0% | 7/17 | 510 | 15.59 | 67.11 | 2,556 | 1 Divine → 5.45 Chaos → 32.72 Item → 5.31 Divine |
-| Currency Corrupted Essence Breach | D→C | 169.6% | 137.9% | 6/6 | 21 | 38.51 | 65.33 | 1,786+ | 1 Divine → 5.45 Chaos → 0.55 Item → 2.70 Divine |
-| Greater Chaos Orb | D→C | 95.9% | 72.4% | 21/22 | 98 | 49.88 | 47.86 | 3,567 | 1 Divine → 5.45 Chaos → 1.96 Item → 1.96 Divine |
-| Omen of Chaotic Rarity | D→C | 125.9% | 76.2% | 11/16 | 118 | 24.76 | 31.16 | 3,833 | 1 Divine → 5.45 Chaos → 4.77 Item → 2.26 Divine |
-| Omen of Abyssal Echoes | D→C | 197.4% | 14.9% | 10/20 | 100 | 9.17 | 18.10 | 7,171 | 1 Divine → 5.45 Chaos → 10.91 Item → 2.97 Divine |
-| Orb of Annulment | D→C | 11.1% | 4.4% | 11/22 | 123 | 19.26 | 2.15 | 73,144 | 1 Divine → 5.45 Chaos → 6.39 Item → 1.11 Divine |
-| Regal Orb | D→C | 880.7% | 93.3% | 4/8 | 2000 | 0.18 | 1.62 | 149,582 | 1 Divine → 5.45 Chaos → 10905.21 Item → 9.81 Divine |
-| Uncut Skill Gem (Lv 19) | D→C | 135.6% | 199.6% | 11/19 | 27 | 0.92 | 1.24 | 89,137 | 1 Divine → 5.45 Chaos → 29.44 Item → 2.36 Divine |
-| Omen of Putrefaction | D→C | 424.3% | 106.2% | 3/8 | 25 | 0.18 | 0.78 | 33,322 | 1 Divine → 5.45 Chaos → 136.32 Item → 5.24 Divine |
-| Omen of Chaotic Monsters | D→C | 1.0% | 8.6% | 10/13 | 33 | 8.07 | 0.08 | 350,455 | 1 Divine → 5.45 Chaos → 4.09 Item → 1.01 Divine |
+| Uncut Skill Gem (Lv 20) | D→C | 864.4% | 1539.0% | 8/8 | 41 | 32.14 | 277.86 | 1,011+ | 1 Divine → 6.38 Chaos → 1.28 Item → 9.64 Divine |
+| Kulemak's Invitation | D→C | 163.7% | 271.0% | 20/21 | 31 | 121.52 | 198.87 | 2,146 | 1 Divine → 6.38 Chaos → 0.26 Item → 2.64 Divine |
+| Orb of Annulment | D→C | 18.3% | 6.6% | 13/24 | 124 | 18.35 | 3.37 | 47,565 | 1 Divine → 6.38 Chaos → 6.76 Item → 1.18 Divine |
+| Greater Chaos Orb | D→C | 22.0% | 84.1% | 24/24 | 21 | 8.78 | 1.93 | 14,539 | 1 Divine → 6.38 Chaos → 2.39 Item → 1.22 Divine |
+| Uncut Skill Gem (Lv 18) | D→C | 399.8% | 1684.7% | 7/10 | 96 | 0.31 | 1.25 | 1,255+ | 1 Divine → 6.38 Chaos → 306.13 Item → 5.00 Divine |
+| Uncut Skill Gem (Lv 19) | D→C | 10.4% | 180.5% | 16/23 | 24 | 2.51 | 0.26 | 387,836 | 1 Divine → 6.38 Chaos → 9.57 Item → 1.10 Divine |
+| Regal Orb | D→C | 28.8% | 85.4% | 8/13 | 101 | 0.16 | 0.05 | 275,246 | 1 Divine → 6.38 Chaos → 644.14 Item → 1.29 Divine |
 
-## Rohdaten der obersten 5 Zeilen (Stunde 1796756400)
+## Rohdaten der obersten 5 Zeilen (Stunde 1796785200)
 
 ```
+Metadata/Items/Gems/SkillGemUncut20  Divine->Chaos
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,23712,3718,135340,27468,166472,28611,5,1,7,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Gems/SkillGemUncut20,Metadata/Items/Currency/CurrencyRerollRare,46,230,3,0,48,0,1,5,1,5
+  1796785200,2026-12-09 03:00,Metadata/Items/Gems/SkillGemUncut20,Metadata/Items/Currency/CurrencyModValues,41,310,541,388,562,418,1,9,1,2
 Metadata/Items/Currency/Abyss/AbyssPinnacleKey  Divine->Chaos
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,34515,6330,80054,27237,92107,28708,4,1,7,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/Abyss/AbyssPinnacleKey,974,45,403,31,452,75,49,8,25,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/Abyss/AbyssPinnacleKey,2201,331,4327,4333,5580,4400,4,1,10,1
-Metadata/Items/Currency/CurrencyAddModToMagic3  Divine->Chaos
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,34515,6330,80054,27237,92107,28708,4,1,7,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyAddModToMagic3,Metadata/Items/Currency/CurrencyRerollRare,510,85,0,115,0,200,6,1,6,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyAddModToMagic3,Metadata/Items/Currency/CurrencyModValues,2035,330,36799,35,40185,142,4,1,17,1
-Metadata/Items/Currency/CurrencyCorruptedEssenceBreach  Divine->Chaos
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,34515,6330,80054,27237,92107,28708,4,1,7,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyCorruptedEssenceBreach,210,21,250,0,320,0,10,1,10,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyCorruptedEssenceBreach,717,145,2623,347,3213,382,4,1,7,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,23712,3718,135340,27468,166472,28611,5,1,7,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/Abyss/AbyssPinnacleKey,775,31,690,7,690,59,25,1,25,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/Abyss/AbyssPinnacleKey,1912,185,5885,4332,6498,4402,7,1,14,1
+Metadata/Items/Currency/CurrencyRemoveMod  Divine->Chaos
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,23712,3718,135340,27468,166472,28611,5,1,7,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyRemoveMod,117,124,47,3899,48,4010,1,8,1,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyRemoveMod,343,1959,2414,395635,2527,397365,1,8,1,5
 Metadata/Items/Currency/CurrencyRerollRare2  Divine->Chaos
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,34515,6330,80054,27237,92107,28708,4,1,7,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare2,Metadata/Items/Currency/CurrencyRerollRare,98,272,17,6144,56,6476,1,3,1,2
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare2,Metadata/Items/Currency/CurrencyModValues,1155,1152,13966,1117,14773,3231,2,3,3,1
-Metadata/Items/Currency/OmenOnChaosMapItemRarity  Divine->Chaos
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,34515,6330,80054,27237,92107,28708,4,1,7,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/OmenOnChaosMapItemRarity,Metadata/Items/Currency/CurrencyRerollRare,118,135,4,386,114,517,1,2,1,1
-  1796756400,2026-12-08 19:00,Metadata/Items/Currency/OmenOnChaosMapItemRarity,Metadata/Items/Currency/CurrencyModValues,268,127,7618,0,7654,84,2,1,7,2
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,23712,3718,135340,27468,166472,28611,5,1,7,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare2,Metadata/Items/Currency/CurrencyRerollRare,21,56,9,5786,13,5825,1,3,1,2
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare2,Metadata/Items/Currency/CurrencyModValues,504,257,13639,3666,14098,3922,19,10,2,1
+Metadata/Items/Gems/SkillGemUncut18  Divine->Chaos
+  1796785200,2026-12-09 03:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,23712,3718,135340,27468,166472,28611,5,1,7,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Gems/SkillGemUncut18,Metadata/Items/Currency/CurrencyRerollRare,96,2,2087,0,2183,0,48,1,48,1
+  1796785200,2026-12-09 03:00,Metadata/Items/Gems/SkillGemUncut18,Metadata/Items/Currency/CurrencyModValues,245,4,4474,0,4638,0,3,1,81,1
 ```
