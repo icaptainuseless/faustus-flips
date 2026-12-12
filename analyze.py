@@ -143,7 +143,7 @@ NAMES = {
 MIN_VOL = 20         # Mindestmenge des Items, die in der Stunde gehandelt wurde
 TOP = 30             # so viele Zeilen im Bericht
 SORT_BY = "maxprofit"   # "maxprofit" = größter möglicher Gewinn jetzt zuerst; auch "avg" möglich
-HIDE_NEGATIVE_24H = True   # Flips mit negativem 24h-Durchschnitt ausblenden
+HIDE_NEGATIVE_24H = False   # Flips mit negativem 24h-Durchschnitt ausblenden
 ONLY_POSITIVE_NOW = True   # nur Flips, die in der letzten Stunde im Plus waren
 MIDDLE_HUBS = [CHAOS]   # Zwischenwährungen; Start und Ende sind immer Divine
 
