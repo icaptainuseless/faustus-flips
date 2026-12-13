@@ -1,3 +1,21 @@
 hour,time_utc,currency_a,currency_b,volume_traded_a,volume_traded_b,lowest_stock_a,lowest_stock_b,highest_stock_a,highest_stock_b,lowest_ratio_a,lowest_ratio_b,highest_ratio_a,highest_ratio_b
 1797051600,2026-12-12 05:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyAddModToRare,0,0,0,4,0,4,0,0,0,0
 1797058800,2026-12-12 07:00,Metadata/Items/Gems/SkillGemUncut13,Metadata/Items/Currency/CurrencyAddModToRare,0,0,0,0,0,1,0,0,0,0
+1797066000,2026-12-12 09:00,Metadata/Items/SoulCores/TalismanMonkey,Metadata/Items/Currency/CurrencyAddModToRare,0,0,0,1,0,1,0,0,0,0
+1797084000,2026-12-12 14:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyAddModToRare,0,0,0,0,0,0,0,0,0,0
+1797084000,2026-12-12 14:00,Metadata/Items/Currency/CurrencyAddModToRare,Metadata/Items/Currency/CurrencyAddSkillGemSocket3,0,0,0,0,2,0,0,0,0,0
+1797091200,2026-12-12 16:00,Metadata/Items/Currency/CurrencyEssencePhysical,Metadata/Items/Currency/CurrencyAddModToMagic,0,0,0,0,0,1,0,0,0,0
+1797094800,2026-12-12 17:00,Metadata/Items/Gems/ReservationGemUncut8,Metadata/Items/Currency/CurrencyUpgradeMagicToRare,0,0,0,2,0,2,0,0,0,0
+1797105600,2026-12-12 20:00,Metadata/Items/Currency/AbyssalBenchTicketArmourLow,Metadata/Items/Currency/CurrencyModValues,0,0,1,0,1,0,0,0,0,0
+1797105600,2026-12-12 20:00,Metadata/Items/Currency/CurrencyAddSkillGemSocket4,Metadata/Items/Currency/CurrencyAddModToRare,0,0,0,0,0,1,0,0,0,0
+1797105600,2026-12-12 20:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/SoulCores/SoulCoreElemental,0,0,0,0,0,1,0,0,0,0
+1797109200,2026-12-12 21:00,Metadata/Items/Currency/CurrencyCorrupt,Metadata/Items/Currency/CurrencyAddModToRare,0,0,1,0,1,0,0,0,0,0
+1797109200,2026-12-12 21:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyAddModToRare,0,0,1,0,1,0,0,0,0,0
+1797109200,2026-12-12 21:00,Metadata/Items/Currency/CurrencyMagicQuality,Metadata/Items/Currency/CurrencyUpgradeMagicToRare,0,0,8,0,8,0,0,0,0,0
+1797109200,2026-12-12 21:00,Metadata/Items/Currency/CurrencyAddModToRare,Metadata/Items/Currency/CurrencyUpgradeRandomlyShard,0,0,0,1,0,1,0,0,0,0
+1797116400,2026-12-12 23:00,Metadata/Items/Currency/CurrencyCorrupt,Metadata/Items/Currency/CurrencyEssencePhysical,0,0,1,0,1,0,0,0,0,0
+1797116400,2026-12-12 23:00,Metadata/Items/Currency/CurrencyEssencePhysical,Metadata/Items/Gems/SkillGemUncut12,0,0,0,3,0,3,0,0,0,0
+1797116400,2026-12-12 23:00,Metadata/Items/Currency/CurrencyEssencePhysical,Metadata/Items/Currency/CurrencyUpgradeMagicToRare,0,0,0,1,0,1,0,0,0,0
+1797116400,2026-12-12 23:00,Metadata/Items/Gems/SkillGemUncut13,Metadata/Items/Currency/CurrencyPerfectEssencePhysical,0,0,1,0,1,0,0,0,0,0
+1797116400,2026-12-12 23:00,Metadata/Items/Gems/ReservationGemUncut8,Metadata/Items/Currency/CurrencyUpgradeMagicToRare,0,0,0,0,0,0,0,0,0,0
+1797116400,2026-12-12 23:00,Metadata/Items/Gems/ReservationGemUncut8,Metadata/Items/Currency/CurrencyAddModToMagic,0,0,0,0,0,1,0,0,0,0
