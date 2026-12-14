@@ -1,0 +1,19 @@
+hour,time_utc,currency_a,currency_b,volume_traded_a,volume_traded_b,lowest_stock_a,lowest_stock_b,highest_stock_a,highest_stock_b,lowest_ratio_a,lowest_ratio_b,highest_ratio_a,highest_ratio_b
+1797206400,2026-12-14 00:00,Metadata/Items/Currency/CurrencyCorrupt,Metadata/Items/Currency/CurrencyAddModToRare,0,0,6,0,6,0,0,0,0,0
+1797206400,2026-12-14 00:00,Metadata/Items/SoulCores/RuneLightningGreater,Metadata/Items/SoulCores/RuneColdLesser,0,0,0,0,0,3,0,0,0,0
+1797206400,2026-12-14 00:00,Metadata/Items/Currency/CurrencyUpgradeToMagic,Metadata/Items/Currency/CurrencyRerollRare,0,0,10,0,10,0,0,0,0,0
+1797206400,2026-12-14 00:00,Metadata/Items/Currency/CurrencyIdentification,Metadata/Items/Currency/CurrencyRerollRare,0,0,20,0,60,0,0,0,0,0
+1797206400,2026-12-14 00:00,Metadata/Items/Currency/CurrencyAddSkillGemSocket4,Metadata/Items/Currency/CurrencyAddModToMagic,0,0,0,0,0,1,0,0,0,0
+1797206400,2026-12-14 00:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyAddModToMagic,0,0,0,0,0,60,0,0,0,0
+1797206400,2026-12-14 00:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyAddModToRare,0,0,0,0,0,1,0,0,0,0
+1797206400,2026-12-14 00:00,Metadata/Items/Currency/CurrencyMagicQuality,Metadata/Items/Currency/CurrencyAddModToRare,0,0,1,0,1,0,0,0,0,0
+1797206400,2026-12-14 00:00,Metadata/Items/Currency/CurrencyAddSkillGemSocket3,Metadata/Items/Currency/CurrencyAddModToMagic,0,0,0,25,0,25,0,0,0,0
+1797210000,2026-12-14 01:00,Metadata/Items/Currency/CurrencyUpgradeToMagic,Metadata/Items/Currency/AbyssalBenchTicketWeaponLow,0,0,30,0,30,0,0,0,0,0
+1797210000,2026-12-14 01:00,Metadata/Items/Currency/CurrencyUpgradeToRare,Metadata/Items/Currency/AbyssalBenchTicketWeapon,0,0,0,0,1,0,0,0,0,0
+1797213600,2026-12-14 02:00,Metadata/Items/Currency/CurrencyAddEquipmentSocket,Metadata/Items/Currency/CurrencyAddModToRare,0,0,0,0,1,0,0,0,0,0
+1797213600,2026-12-14 02:00,Metadata/Items/Currency/CurrencyMagicQuality,Metadata/Items/Currency/CurrencyAddModToRare,0,0,4,0,4,0,0,0,0,0
+1797213600,2026-12-14 02:00,Metadata/Items/Currency/CurrencyUpgradeMagicToRareShard,Metadata/Items/Currency/CurrencyAddModToMagic,0,0,0,0,0,1,0,0,0,0
+1797213600,2026-12-14 02:00,Metadata/Items/Currency/CurrencyAddModToRare,Metadata/Items/Currency/CurrencyUpgradeRandomly,0,0,0,1,0,1,0,0,0,0
+1797213600,2026-12-14 02:00,Metadata/Items/Currency/CurrencyAddModToRare,Metadata/Items/Currency/CurrencyArmourQuality,0,0,0,0,0,9,0,0,0,0
+1797217200,2026-12-14 03:00,Metadata/Items/Currency/CurrencyUpgradeToRare,Metadata/Items/Currency/CurrencyUpgradeMagicToRare,0,0,0,0,0,2,0,0,0,0
+1797217200,2026-12-14 03:00,Metadata/Items/Currency/CurrencyAddModToMagic,Metadata/Items/SoulCores/RuneEnhance,0,0,20,0,20,0,0,0,0,0
