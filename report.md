@@ -1,63 +1,63 @@
 # Flip-Bericht
 
-Daten der Stunde 2026-12-15 07:00 UTC (jeweils letzte abgeschlossene Stunde).
+Daten der Stunde 2026-12-15 16:00 UTC (jeweils letzte abgeschlossene Stunde).
 Schätzung aus Stundenwerten. Keine Garantie, dass der Flip noch möglich ist.
 Fits d = so viel Einsatz (in Divine) passt in die gehandelte Menge. Max Gewinn d = Fits d mal PnL. Gold je Gewinn-d = Gold-Kosten (alle drei Schritte) für 1 Divine Gewinn. Ein Plus-Zeichen heißt: Gold-Kosten des Items sind noch nicht eingetragen, der Wert ist nur ein Mindestwert.
 
 | Item | Weg | PnL | 24h Ø | Gehalten | Vol | Fits d | Max Gewinn d | Gold je Gewinn-d | Ablauf |
 |---|---|---|---|---|---|---|---|---|---|
-| Omen of Abyssal Echoes | D→C | 8.2% | 5.5% | 24/24 | 1092 | 2934.68 | 241.32 | 64,689 | 1 Divine → 25.51 Chaos → 0.37 Item → 1.08 Divine |
-| Perfect Jeweller's Orb | D→C | 9.1% | 11.4% | 24/24 | 2017 | 2136.08 | 194.92 | 64,644 | 1 Divine → 25.51 Chaos → 0.94 Item → 1.09 Divine |
-| Abyssal Bench Ticket Weapon High | D→C | 13.8% | 14.6% | 24/24 | 416 | 1292.97 | 179.03 | 36,055+ | 1 Divine → 25.51 Chaos → 0.32 Item → 1.14 Divine |
-| Omen On Chaos Lowest Level Mod | D→C | 7.7% | 8.4% | 24/24 | 1213 | 2188.24 | 167.76 | 64,474+ | 1 Divine → 25.51 Chaos → 0.55 Item → 1.08 Divine |
-| Orb of Annulment | D→C | 14.3% | 14.3% | 24/24 | 5181 | 978.69 | 140.31 | 71,776 | 1 Divine → 25.51 Chaos → 5.29 Item → 1.14 Divine |
-| Omen of Light | D→C | 4.5% | 6.1% | 23/24 | 394 | 2223.84 | 100.95 | 112,241 | 1 Divine → 25.51 Chaos → 0.18 Item → 1.05 Divine |
-| Fracturing Orb | D→C | 7.9% | 8.9% | 24/24 | 514 | 1174.92 | 93.08 | 67,942 | 1 Divine → 25.51 Chaos → 0.44 Item → 1.08 Divine |
-| Distilled Emotion10 | D→C | 15.5% | 9.2% | 24/24 | 76 | 573.95 | 88.90 | 32,314+ | 1 Divine → 25.51 Chaos → 0.13 Item → 1.15 Divine |
-| Currency Reroll Rare3 | D→C | 20.0% | 15.3% | 24/24 | 655 | 429.13 | 85.87 | 25,195+ | 1 Divine → 25.51 Chaos → 1.53 Item → 1.20 Divine |
-| Perfect Exalted Orb | D→C | 9.6% | 10.8% | 24/24 | 751 | 829.35 | 79.65 | 61,056 | 1 Divine → 25.51 Chaos → 0.91 Item → 1.10 Divine |
-| Ezomyte Key | D→C | 27.7% | 21.4% | 24/24 | 86 | 276.84 | 76.61 | 18,441+ | 1 Divine → 25.51 Chaos → 0.31 Item → 1.28 Divine |
-| Conquerors Reforge Jewellery | D→C | 13.9% | 16.7% | 24/24 | 304 | 528.75 | 73.25 | 36,036+ | 1 Divine → 25.51 Chaos → 0.57 Item → 1.14 Divine |
-| Conquerors Reforge Weapon High | D→C | 17.0% | 18.1% | 24/24 | 132 | 397.58 | 67.42 | 29,586+ | 1 Divine → 25.51 Chaos → 0.33 Item → 1.17 Divine |
-| Uncut Skill Gem (Lv 20) | D→C | 8.7% | 20.7% | 24/24 | 315 | 667.62 | 58.38 | 56,621+ | 1 Divine → 25.51 Chaos → 0.47 Item → 1.09 Divine |
-| Conquerors Reforge Jewellery High | D→C | 18.1% | 19.7% | 24/24 | 107 | 302.87 | 54.76 | 27,800+ | 1 Divine → 25.51 Chaos → 0.35 Item → 1.18 Divine |
-| Omen On Chaos Suffix | D→C | 14.8% | 22.9% | 24/24 | 216 | 370.07 | 54.68 | 33,836+ | 1 Divine → 25.51 Chaos → 0.58 Item → 1.15 Divine |
-| Burning Monolith Key3 | D→C | 9.1% | 6.8% | 21/24 | 243 | 596.53 | 54.47 | 54,259+ | 1 Divine → 25.51 Chaos → 0.41 Item → 1.09 Divine |
-| Perfect Orb of Augmentation | D→C | 9.9% | 12.2% | 24/24 | 3303 | 458.77 | 45.23 | 63,462 | 1 Divine → 25.51 Chaos → 7.20 Item → 1.10 Divine |
-| Maraketh Key | D→C | 23.5% | 26.4% | 24/24 | 60 | 187.23 | 43.93 | 21,604+ | 1 Divine → 25.51 Chaos → 0.32 Item → 1.23 Divine |
-| Omen On Annul Remove Prefixes | D→C | 11.0% | 14.2% | 24/24 | 178 | 351.31 | 38.69 | 45,127+ | 1 Divine → 25.51 Chaos → 0.51 Item → 1.11 Divine |
-| Burning Monolith Key1 | D→C | 6.4% | 9.1% | 21/24 | 225 | 601.51 | 38.49 | 77,084+ | 1 Divine → 25.51 Chaos → 0.37 Item → 1.06 Divine |
-| Orb of Chance | D→C | 16.5% | 12.0% | 24/24 | 4448 | 220.35 | 36.43 | 152,433 | 1 Divine → 25.51 Chaos → 20.19 Item → 1.17 Divine |
-| Conquerors Reforge Armour High | D→C | 13.8% | 18.4% | 24/24 | 86 | 258.81 | 35.79 | 36,104+ | 1 Divine → 25.51 Chaos → 0.33 Item → 1.14 Divine |
-| Support Gem Kaoms Madness | D→C | 50.7% | 22.6% | 24/24 | 48 | 64.38 | 32.62 | 10,433+ | 1 Divine → 25.51 Chaos → 0.75 Item → 1.51 Divine |
-| Gemcutter's Prism | D→C | 28.7% | 32.6% | 24/24 | 3770 | 111.15 | 31.85 | 17,836+ | 1 Divine → 25.51 Chaos → 33.92 Item → 1.29 Divine |
-| Omen On Annul Remove Suffixes | D→C | 11.0% | 16.6% | 24/24 | 108 | 283.85 | 31.15 | 45,286+ | 1 Divine → 25.51 Chaos → 0.38 Item → 1.11 Divine |
-| Breach Pinnacle Key | D→C | 11.8% | 12.5% | 24/24 | 64 | 260.22 | 30.65 | 42,244+ | 1 Divine → 25.51 Chaos → 0.25 Item → 1.12 Divine |
-| Conquerors Reforge Vampire Jewellery | D→C | 31.1% | 27.0% | 24/24 | 154 | 96.84 | 30.16 | 16,472+ | 1 Divine → 25.51 Chaos → 1.59 Item → 1.31 Divine |
-| Omen On Chaos Prefix | D→C | 9.9% | 18.5% | 24/24 | 160 | 295.46 | 29.31 | 50,005+ | 1 Divine → 25.51 Chaos → 0.54 Item → 1.10 Divine |
-| Conquerors Reforge Weapon | D→C | 6.4% | 14.8% | 24/24 | 466 | 435.20 | 27.80 | 77,225+ | 1 Divine → 25.51 Chaos → 1.07 Item → 1.06 Divine |
+| Perfect Jeweller's Orb | D→C | 7.1% | 9.6% | 24/24 | 5045 | 4690.64 | 333.36 | 91,390 | 1 Divine → 28.52 Chaos → 1.08 Item → 1.07 Divine |
+| Omen On Chaos Lowest Level Mod | D→C | 7.9% | 8.0% | 24/24 | 2353 | 4020.13 | 318.87 | 68,408+ | 1 Divine → 28.52 Chaos → 0.59 Item → 1.08 Divine |
+| Orb of Annulment | D→C | 20.0% | 13.7% | 24/24 | 10571 | 1579.57 | 316.26 | 61,009 | 1 Divine → 28.52 Chaos → 6.69 Item → 1.20 Divine |
+| Perfect Exalted Orb | D→C | 15.2% | 10.3% | 24/24 | 1605 | 1349.17 | 204.83 | 43,958 | 1 Divine → 28.52 Chaos → 1.19 Item → 1.15 Divine |
+| Omen of Abyssal Echoes | D→C | 3.7% | 5.9% | 24/24 | 2031 | 5272.63 | 196.37 | 155,134 | 1 Divine → 28.52 Chaos → 0.39 Item → 1.04 Divine |
+| Perfect Orb of Augmentation | D→C | 13.4% | 12.4% | 24/24 | 8968 | 1099.15 | 147.35 | 51,757 | 1 Divine → 28.52 Chaos → 8.16 Item → 1.13 Divine |
+| Uncut Skill Gem (Lv 20) | D→C | 14.4% | 13.8% | 24/24 | 508 | 1008.72 | 145.28 | 38,033+ | 1 Divine → 28.52 Chaos → 0.50 Item → 1.14 Divine |
+| Conquerors Reforge Jewellery | D→C | 23.1% | 14.1% | 24/24 | 470 | 602.05 | 138.95 | 24,036+ | 1 Divine → 28.52 Chaos → 0.78 Item → 1.23 Divine |
+| Fracturing Orb | D→C | 11.9% | 8.4% | 24/24 | 743 | 1162.93 | 138.07 | 51,351 | 1 Divine → 28.52 Chaos → 0.64 Item → 1.12 Divine |
+| Omen of Light | D→C | 3.9% | 5.9% | 24/24 | 612 | 3492.27 | 135.72 | 143,299 | 1 Divine → 28.52 Chaos → 0.18 Item → 1.04 Divine |
+| Conquerors Reforge Weapon High | D→C | 18.1% | 18.1% | 24/24 | 254 | 640.40 | 115.60 | 30,507+ | 1 Divine → 28.52 Chaos → 0.40 Item → 1.18 Divine |
+| Omen On Chaos Suffix | D→C | 16.5% | 18.5% | 24/24 | 387 | 635.84 | 104.93 | 33,295+ | 1 Divine → 28.52 Chaos → 0.61 Item → 1.17 Divine |
+| Omen On Chaos Prefix | D→C | 16.1% | 16.3% | 24/24 | 375 | 590.65 | 95.35 | 34,020+ | 1 Divine → 28.52 Chaos → 0.63 Item → 1.16 Divine |
+| An Audience with the King | D→C | 21.6% | 5.9% | 20/24 | 306 | 436.69 | 94.31 | 25,632+ | 1 Divine → 28.52 Chaos → 0.70 Item → 1.22 Divine |
+| Currency Upgrade Inherent To20 | D→C | 16.7% | 8.3% | 22/24 | 109 | 543.79 | 90.55 | 33,005+ | 1 Divine → 28.52 Chaos → 0.20 Item → 1.17 Divine |
+| Currency Reroll Rare3 | D→C | 9.1% | 14.8% | 24/24 | 1396 | 982.88 | 89.12 | 59,946+ | 1 Divine → 28.52 Chaos → 1.42 Item → 1.09 Divine |
+| Omen On Annul Remove Suffixes | D→C | 11.7% | 14.8% | 24/24 | 366 | 722.07 | 84.27 | 46,748+ | 1 Divine → 28.52 Chaos → 0.51 Item → 1.12 Divine |
+| Omen On Annul Remove Prefixes | D→C | 16.3% | 13.3% | 24/24 | 304 | 490.24 | 79.76 | 33,761+ | 1 Divine → 28.52 Chaos → 0.62 Item → 1.16 Divine |
+| Support Gem Doedres Undoing | D→C | 34.5% | 28.0% | 24/24 | 103 | 213.38 | 73.62 | 16,344+ | 1 Divine → 28.52 Chaos → 0.48 Item → 1.34 Divine |
+| Omen On Chance Not Destroy | D→C | 35.5% | 49.5% | 19/19 | 33 | 188.07 | 66.68 | 15,924+ | 1 Divine → 28.52 Chaos → 0.18 Item → 1.35 Divine |
+| Distilled Emotion10 | D→C | 9.4% | 8.3% | 23/24 | 96 | 698.54 | 65.98 | 57,576+ | 1 Divine → 28.52 Chaos → 0.14 Item → 1.09 Divine |
+| Conquerors Reforge Weapon | D→C | 20.1% | 14.3% | 24/24 | 492 | 323.99 | 65.01 | 27,527+ | 1 Divine → 28.52 Chaos → 1.52 Item → 1.20 Divine |
+| Gemcutter's Prism | D→C | 40.2% | 31.7% | 24/24 | 7089 | 155.48 | 62.52 | 14,135+ | 1 Divine → 28.52 Chaos → 45.60 Item → 1.40 Divine |
+| Conquerors Reforge Armour | D→C | 34.7% | 19.8% | 24/24 | 621 | 178.94 | 62.06 | 16,264+ | 1 Divine → 28.52 Chaos → 3.47 Item → 1.35 Divine |
+| Karui Key | D→C | 14.3% | 18.7% | 23/24 | 128 | 425.91 | 61.09 | 38,190+ | 1 Divine → 28.52 Chaos → 0.30 Item → 1.14 Divine |
+| Conquerors Reforge Jewellery High | D→C | 20.7% | 16.4% | 24/24 | 123 | 290.70 | 60.30 | 26,651+ | 1 Divine → 28.52 Chaos → 0.42 Item → 1.21 Divine |
+| Ezomyte Key | D→C | 16.5% | 18.8% | 24/24 | 130 | 331.40 | 54.60 | 33,349+ | 1 Divine → 28.52 Chaos → 0.39 Item → 1.16 Divine |
+| Armourer's Scrap | D→C | 24.2% | 16.0% | 24/24 | 22068 | 224.64 | 54.36 | 124,448 | 1 Divine → 28.52 Chaos → 98.24 Item → 1.24 Divine |
+| Greater Exalted Orb | D→C | 19.2% | 6.6% | 18/24 | 4598 | 274.42 | 52.58 | 60,269 | 1 Divine → 28.52 Chaos → 16.76 Item → 1.19 Divine |
+| Burning Monolith Key1 | D→C | 9.2% | 7.0% | 22/24 | 274 | 556.53 | 51.47 | 58,779+ | 1 Divine → 28.52 Chaos → 0.49 Item → 1.09 Divine |
 
-## Rohdaten der obersten 5 Zeilen (Stunde 1797318000)
+## Rohdaten der obersten 5 Zeilen (Stunde 1797350400)
 
 ```
-Metadata/Items/Currency/OmenOnAbyssRerollOptions  Divine->Chaos
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,1274788,49974,56241,1779,78859,2906,21,1,26,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/OmenOnAbyssRerollOptions,99129,1446,4469,9,10578,90,62,1,75,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/OmenOnAbyssRerollOptions,3176,1092,2231,217,2576,346,2,1,3,1
 Metadata/Items/Currency/CurrencyAddSkillGemSocket5  Divine->Chaos
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,1274788,49974,56241,1779,78859,2906,21,1,26,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyAddSkillGemSocket5,100334,3714,3492,535,13582,764,1,1,29,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyAddSkillGemSocket5,2331,2017,2419,4868,2839,5216,1,1,2,1
-Metadata/Items/Currency/AbyssalBenchTicketWeaponHigh  Divine->Chaos
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,1274788,49974,56241,1779,78859,2906,21,1,26,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/AbyssalBenchTicketWeaponHigh,39246,495,1864,0,5769,55,60,1,100,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/AbyssalBenchTicketWeaponHigh,1472,416,1233,20,1552,155,3,1,4,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,2465123,86445,158823,1320,205802,3944,25,1,29,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyAddSkillGemSocket5,155476,5864,3832,283,17166,556,25,1,28,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyAddSkillGemSocket5,5024,5045,462,3619,792,4542,1,2,1,1
 Metadata/Items/Currency/OmenOnChaosLowestLevelMod  Divine->Chaos
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,1274788,49974,56241,1779,78859,2906,21,1,26,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/OmenOnChaosLowestLevelMod,Metadata/Items/Currency/CurrencyRerollRare,1381,63551,208,1367,398,11088,1,49,1,40
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/OmenOnChaosLowestLevelMod,Metadata/Items/Currency/CurrencyModValues,1213,2356,1949,866,2353,1179,1,2,1,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,2465123,86445,158823,1320,205802,3944,25,1,29,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/OmenOnChaosLowestLevelMod,Metadata/Items/Currency/CurrencyRerollRare,2606,126967,84,10841,262,26482,1,51,1,46
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/OmenOnChaosLowestLevelMod,Metadata/Items/Currency/CurrencyModValues,2353,4339,3327,1502,3552,1998,1,2,1,1
 Metadata/Items/Currency/CurrencyRemoveMod  Divine->Chaos
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,1274788,49974,56241,1779,78859,2906,21,1,26,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyRemoveMod,27370,5680,18393,157,24147,1265,3,1,5,1
-  1797318000,2026-12-15 07:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyRemoveMod,1119,5181,496,1074,631,3468,1,6,1,4
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,2465123,86445,158823,1320,205802,3944,25,1,29,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyRemoveMod,45044,10571,6650,2056,17777,3234,3,1,5,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyRemoveMod,2127,11860,219,6437,434,9314,1,6,1,5
+Metadata/Items/Currency/CurrencyAddModToRare3  Divine->Chaos
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,2465123,86445,158823,1320,205802,3944,25,1,29,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyAddModToRare3,66592,2778,636,111,14307,393,21,1,29,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/CurrencyAddModToRare3,1554,1605,490,1723,743,2082,1,2,1,1
+Metadata/Items/Currency/OmenOnAbyssRerollOptions  Divine->Chaos
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/CurrencyModValues,2465123,86445,158823,1320,205802,3944,25,1,29,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyRerollRare,Metadata/Items/Currency/OmenOnAbyssRerollOptions,221354,2990,7329,7,25492,186,71,1,79,1
+  1797350400,2026-12-15 16:00,Metadata/Items/Currency/CurrencyModValues,Metadata/Items/Currency/OmenOnAbyssRerollOptions,5469,2031,2531,1260,3027,1508,2,1,3,1
 ```
